@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — CleanIn
 
-Last updated: 2026-11-23
+Last updated: 2026-11-29
 
 ## Store listing
 
@@ -13,21 +13,24 @@ Last updated: 2026-11-23
 
 ### Detailed description
 
-CleanIn is a simple Chrome extension that hides unwanted LinkedIn content like:
+CleanIn lets you hide or fade suggested and promoted posts on LinkedIn, control photos and videos, and clear distracting sidebar content.
 
-1. Suggested posts
-2. Promoted and Promoted By posts
-3. Sidebar content like News, Puzzles and Ads
-4. Photos in posts and comments
-5. Videos in posts and comments
+Choose what stays in view
+• Suggested posts
+• Promoted and Promoted By posts
+• Photos in posts and comments
+• Videos in posts and comments
+• Sidebar News, Puzzles and ads
 
-Choose Show, Fade or Hide separately for each filter. Fade dims content instead of removing it. Hidden photos and videos have a small reveal button so you can open them when you want.
+Set each filter to Show, Fade or Hide. Keep content as it is, dim it so it draws less attention, or remove it from view. Hidden photos and videos have a reveal button so you can open them when you choose.
 
-Your existing preferences carry over when you update. You can also export a backup of your settings and restore it later.
+Easy to adjust
+Open CleanIn from the Chrome toolbar and choose your preferences in the Feed and Sidebar tabs. Your settings are saved and sync through Chrome. You can also export a settings backup and restore it later.
 
-CleanIn works with the English LinkedIn interface. It does not collect browsing data or send page content to a server. Your preferences sync through Chrome.
+Privacy
+CleanIn does not collect browsing data or send LinkedIn page content to a server. It only requests site access for the LinkedIn homepage and feed, where it applies your chosen filters.
 
-Reviews are really appreciated, along with any suggestions for new features or bugs you may have found.
+CleanIn works with the English LinkedIn interface.
 
 ## Single purpose
 
@@ -51,7 +54,7 @@ The existing dashboard has no data-collection categories selected and all three 
 
 ## Graphics and assets
 
-The manifest references existing icons at 16, 32, 48, 64 and 128 pixels. The existing store icon and screenshot are retained. Review the screenshot for relevance before submission.
+The manifest references existing icons at 16, 32, 48, 64 and 128 pixels. The existing store icon is retained.
 
 Generated promotional previews matching TLDA’s simple white layout, bold feature text and free badge:
 
@@ -79,3 +82,7 @@ GitHub Actions: `.github/workflows/build-extension.yml` follows TLDA’s release
 ## Review notes
 
 CleanIn 2.0.0 was submitted for review on 2026-11-23 with automatic publication after approval, following explicit user authorization. The dashboard confirmed “Your extension was submitted for review”. English LinkedIn UI is required; LinkedIn layout changes can affect detection. The retired new-position preference is accepted only for legacy compatibility and has no filtering effect.
+
+### Listing refresh — 2026-11-29
+
+The dashboard confirmed version 2.0.0 is published. Saved a new listing draft with the description above and the user-supplied screenshot first. The previous screenshot remains second. The new image is `screenshots/cleanin-webstore-2026-11-29.jpg` (1280 × 800 opaque JPEG), proportionally resized with a small white pad to preserve the full capture. No package change or review submission was made.
