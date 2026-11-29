@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — CleanIn
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 ## Store listing
 
@@ -86,3 +86,7 @@ CleanIn 2.0.0 was submitted for review on 2026-11-23 with automatic publication 
 ### Listing refresh — 2026-11-29
 
 The dashboard confirmed version 2.0.0 is published. Saved a new listing draft with the description above and the user-supplied screenshot first. The previous screenshot remains second. The new image is `screenshots/cleanin-webstore-2026-11-29.jpg` (1280 × 800 opaque JPEG), proportionally resized with a small white pad to preserve the full capture. No package change or review submission was made.
+
+### Development fixes — 2026-11-30
+
+- Hidden photo grids and photos with credentials or tagged-person controls now collapse their full attachment space; revealing restores the complete attachment.

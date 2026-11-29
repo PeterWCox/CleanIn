@@ -32,6 +32,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   const MORE_PHOTOS_LABEL = ':is([aria-label$="more image" i], [aria-label$="more images" i])';
   const MORE_PHOTOS = `a:is(${MORE_PHOTOS_LABEL}, :has(> ${MORE_PHOTOS_LABEL}))`;
   const PLAY_VIDEO = 'button[aria-label="Play video" i]';
+  const PHOTO_OVERLAY = 'button:is([aria-label="This image has content credentials." i], [aria-label="View tagged entities" i])';
   const CELEBRATION_IMAGE = 'img[alt="View celebration image" i]';
   const DOCUMENT_SLIDE = 'img:is([src*="/feedshare-document-images"], [src*="/ads-document-images"], [srcset*="/feedshare-document-images"], [srcset*="/ads-document-images"])';
   const DOCUMENT_PREVIEW = 'div:has(> div > button[aria-label="Full screen" i])';
@@ -191,7 +192,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
         if ([...textBlocks].some((block) => !block.closest(MORE_PHOTOS))) break;
         if ([...parent.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())) break;
         const branches = [...parent.children].filter((child) => !child.hasAttribute(MARKER));
-        if (!branches.every((child) => isPhotoTile(child) || child.matches(MORE_PHOTOS) ||
+        if (!branches.every((child) => isPhotoTile(child) || child.matches(`${MORE_PHOTOS}, ${PHOTO_OVERLAY}`) ||
           [...child.querySelectorAll(PHOTO_TILE)].some(isPhotoTile))) break;
         const tiles = [...parent.querySelectorAll(PHOTO_TILE)].filter(isPhotoTile);
         if (tiles.length > 1) grid = parent;
@@ -199,7 +200,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
       if (grid) grids.add(grid);
     }
     for (const grid of grids) {
-      if (![...grids].some((other) => other !== grid && other.contains(grid))) filtered.set(grid, { label: 'photos', action: photoAction });
+      if (![...grids].some((other) => other !== grid && other.contains(grid))) filtered.set(getSizedMediaWrapper(grid, grid.parentElement?.closest(MEDIA_SCOPE), false), { label: 'photos', action: photoAction });
     }
   }
 
@@ -225,12 +226,13 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
       child = parent, parent = parent.parentElement) {
       // Only climb through wrappers dedicated to this attachment.
       const siblings = [...parent.children].filter((element) => element !== child && !element.hasAttribute(MARKER));
-      const hasPlayOverlay = isVideo && siblings.length > 0 && siblings.every((element) => element.matches(PLAY_VIDEO));
-      if (siblings.length && !hasPlayOverlay) break;
+      const hasMediaOverlay = siblings.length > 0 && siblings.every((element) =>
+        element.matches(isVideo ? PLAY_VIDEO : PHOTO_OVERLAY));
+      if (siblings.length && !hasMediaOverlay) break;
       if ([...parent.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())) break;
 
       const style = getComputedStyle(parent);
-      if (hasPlayOverlay || (isVideo && markers.has(parent)) ||
+      if (hasMediaOverlay || markers.has(parent) ||
           style.aspectRatio !== 'auto' || parent.style.height || parent.style.blockSize ||
           parseFloat(style.minHeight) > 0 || parseFloat(style.paddingBottom) > 0) {
         wrapper = parent;

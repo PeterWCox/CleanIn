@@ -168,3 +168,36 @@ it("updates sidebar actions independently even after a widget is hidden", () => 
   expect(element("puzzles").style.opacity).toBe("");
   expect(element("ad").style.visibility).toBe("hidden");
 });
+
+
+it.each([1, 2, 5])("collapses the entire %i-photo attachment with its overlays and restores it", (count) => {
+  document.body.innerHTML = `<main><article><p id="caption">Keep post text</p>
+    <div id="attachment" style="aspect-ratio: 0.8; overflow: hidden">
+      <div id="grid">${Array.from({ length: count }, (_, i) => `<div><a href="/"><figure><img src="/feedshare-shrink/${i}.jpg"></figure></a></div>`).join("")}</div>
+      <button aria-label="This image has content credentials."></button>
+      <button aria-label="View tagged entities"></button>
+    </div><div id="reactions"><button>Comment</button></div>
+  </article></main>`;
+  const { hideFeed } = loadFilters();
+  try {
+    hideFeed.apply(readSettings({ hidePhotos: true }));
+    const attachment = element("attachment");
+    const marker = attachment.previousElementSibling as HTMLElement;
+    expect(attachment.hasAttribute("data-cleanin-hidden-media")).toBe(true);
+    expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(1);
+    expect(marker.textContent).toBe(count > 1 ? "Show photos" : "Show photo");
+    expect(element("caption").hasAttribute("data-cleanin-hidden-media")).toBe(false);
+    expect(element("reactions").hasAttribute("data-cleanin-hidden-media")).toBe(false);
+    marker.click();
+    expect(attachment.hasAttribute("data-cleanin-hidden-media")).toBe(false);
+    expect(marker.getAttribute("aria-expanded")).toBe("true");
+    marker.click();
+    expect(attachment.hasAttribute("data-cleanin-hidden-media")).toBe(true);
+    hideFeed.clearMediaFilters();
+    expect(attachment.hasAttribute("data-cleanin-hidden-media")).toBe(false);
+    expect(attachment.getAttribute("style")).toContain("aspect-ratio: 0.8");
+    expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(0);
+  } finally {
+    hideFeed.clearMediaFilters();
+  }
+});
