@@ -37,7 +37,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   const DOCUMENT_SLIDE = 'img:is([src*="/feedshare-document-images"], [src*="/ads-document-images"], [srcset*="/feedshare-document-images"], [srcset*="/ads-document-images"])';
   const DOCUMENT_PREVIEW = 'div:has(> div > button[aria-label="Full screen" i])';
   const EVENT_COVER = 'img:is([src*="/video-liveannouncement-"], [srcset*="/video-liveannouncement-"])';
-  const MEDIA = `${PHOTO}, ${VIDEO}, ${PHOTO_TILE}, ${PLAY_VIDEO}, ${MORE_PHOTOS_LABEL}, ${DOCUMENT_SLIDE}, ${EVENT_COVER}`;
+  const MEDIA = `${PHOTO}, ${VIDEO}, ${PHOTO_TILE}, ${PLAY_VIDEO}, ${MORE_PHOTOS_LABEL}, ${DOCUMENT_SLIDE}, ${EVENT_COVER}, ${CELEBRATION_IMAGE}`;
   const MARKER = 'data-cleanin-media-marker';
   const HIDDEN_MEDIA = 'data-cleanin-hidden-media';
   const FADED_MEDIA = 'data-cleanin-faded-media';
@@ -46,17 +46,20 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   const postAnimations = new WeakMap();
   let mediaObserver;
   let mediaFrame = null;
+  let milestoneAction = 'show';
   let photoAction = 'show';
   let videoAction = 'show';
 
   function applyMediaFilters(settings) {
+    const milestones = CleanInFeatures.getFilterAction(settings, 'hideMilestones', false);
     const photos = CleanInFeatures.getFilterAction(settings, 'hidePhotos', false);
     const videos = CleanInFeatures.getFilterAction(settings, 'hideVideos', false);
-    if (photos === photoAction && videos === videoAction) return;
+    if (milestones === milestoneAction && photos === photoAction && videos === videoAction) return;
+    milestoneAction = milestones;
     photoAction = photos;
     videoAction = videos;
 
-    if ([photos, videos].some((action) => action !== 'show')) {
+    if ([milestones, photos, videos].some((action) => action !== 'show')) {
       if (!mediaObserver) {
         const sheet = new CSSStyleSheet();
         sheet.replaceSync(`
@@ -117,6 +120,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
 
   function updateMediaMarkers() {
     const filtered = new Map();
+    if (milestoneAction !== 'show') collectMedia(`:is(a:has(> figure > ${CELEBRATION_IMAGE}):not(:has(p, h1, h2, h3)), figure:has(> ${CELEBRATION_IMAGE}), ${CELEBRATION_IMAGE})`, 'milestone artwork', milestoneAction, filtered);
     if (videoAction !== 'show') collectMedia(VIDEO, 'video', videoAction, filtered);
     if (photoAction !== 'show') {
       collectDocumentPreviews(filtered);
@@ -211,7 +215,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
 
   function collectMedia(selector, label, action, filtered) {
     for (const media of document.querySelectorAll(selector)) {
-      if (media.matches(CELEBRATION_IMAGE) || media.querySelector(CELEBRATION_IMAGE)) continue;
+      if (label !== 'milestone artwork' && (media.matches(CELEBRATION_IMAGE) || media.querySelector(CELEBRATION_IMAGE))) continue;
       const scope = media.parentElement?.closest(MEDIA_SCOPE);
       if (!scope || media.parentElement.closest(selector)) continue;
       const wrapper = getSizedMediaWrapper(media, scope, label === 'video');

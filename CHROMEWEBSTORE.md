@@ -18,6 +18,7 @@ CleanIn lets you hide or fade suggested and promoted posts on LinkedIn, control 
 Choose what stays in view
 • Suggested posts
 • Promoted and Promoted By posts
+• Milestone artwork, including education updates and new positions
 • Photos in posts and comments
 • Videos in posts and comments
 • Sidebar News, Puzzles and ads
@@ -90,3 +91,5 @@ The dashboard confirmed version 2.0.0 is published. Saved a new listing draft wi
 ### Development fixes — 2026-11-30
 
 - Hidden photo grids and photos with credentials or tagged-person controls now collapse their full attachment space; revealing restores the complete attachment.
+
+- Added an independent Show, Fade or Hide filter for LinkedIn milestone celebration artwork, keeping post text visible. Defaults to Show.

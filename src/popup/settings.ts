@@ -3,6 +3,7 @@ const filterDefaults = {
   hideNewPositionPosts: false, // Retired; retained for legacy backup compatibility.
   hidePromoted: true,
   hidePromotedBy: true,
+  hideMilestones: false,
   hidePhotos: false,
   hideVideos: false,
   hideLinkedInNews: true,
@@ -53,7 +54,7 @@ export function getFilterAction(
   if (!settings[key]) return "show";
   // Legacy transparent mode only applied to cards, leaving attachments collapsed.
   const attachment =
-    key === "hidePhotos" || key === "hideVideos";
+    key === "hidePhotos" || key === "hideVideos" || key === "hideMilestones";
   return settings.transparentMode && !attachment ? "fade" : "hide";
 }
 

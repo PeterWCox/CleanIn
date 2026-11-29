@@ -12,6 +12,7 @@ import {
   PanelsTopLeft,
   Settings as SettingsIcon,
   Sparkles,
+  Flag,
   Megaphone,
   Image,
   Video,
@@ -147,6 +148,7 @@ export function App({ store, version, beta, initialTab = "feed" }: AppProps) {
               "hidePromoted",
               "hidePromotedBy",
             ])}
+            {row("Milestones", "hideMilestones", <Flag />)}
             {row("Photos", "hidePhotos", <Image />)}
             {row("Videos", "hideVideos", <Video />)}
           </TabsContent>

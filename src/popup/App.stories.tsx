@@ -27,6 +27,11 @@ export const Feed: Story = {
     const suggested = await canvas.findByRole("combobox", {
       name: "Suggested posts",
     });
+    const milestones = canvas.getByRole("combobox", { name: "Milestones" });
+    await expect(milestones).toHaveValue("show");
+    await userEvent.selectOptions(milestones, "hide");
+    await expect(milestones).toHaveValue("hide");
+    await userEvent.selectOptions(milestones, "show");
     const photos = canvas.getByRole("combobox", { name: "Photos" });
     await expect(suggested).toHaveValue("hide");
     await expect(photos).toHaveValue("show");

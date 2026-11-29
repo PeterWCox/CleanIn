@@ -201,3 +201,49 @@ it.each([1, 2, 5])("collapses the entire %i-photo attachment with its overlays a
     hideFeed.clearMediaFilters();
   }
 });
+
+it("filters milestone artwork while keeping post text and captions visible", () => {
+  document.body.innerHTML = `<main data-component-type="LazyColumn">
+    <article id="education"><p>Back to academics!</p><a id="education-art" style="aspect-ratio: 1.66667"><figure><img alt="View celebration image"></figure></a><p>Celebrating an educational milestone</p></article>
+    <article id="position"><p>Starting a new position</p><figure id="position-art"><img alt="View celebration image"></figure></article>
+    <article id="ordinary"><p>Starting a new position</p><figure id="photo"><img src="/feedshare-shrink/photo.jpg"></figure></article>
+  </main>`;
+  const { hideFeed } = loadFilters();
+  try {
+    hideFeed.apply(readSettings({ hidePhotos: true }));
+    expect(
+      element("education-art").hasAttribute("data-cleanin-hidden-media"),
+    ).toBe(false);
+    hideFeed.apply(readSettings({ filterActions: { hideMilestones: "hide" } }));
+    for (const id of ["education-art", "position-art"]) {
+      expect(element(id).hasAttribute("data-cleanin-hidden-media")).toBe(true);
+    }
+    for (const id of ["education", "position", "ordinary", "photo"]) {
+      expect(element(id).hasAttribute("data-cleanin-hidden-media")).toBe(false);
+      expect(element(id).style.display).toBe("");
+    }
+    const marker = element("education-art")
+      .previousElementSibling as HTMLElement;
+    marker.click();
+    expect(
+      element("education-art").hasAttribute("data-cleanin-hidden-media"),
+    ).toBe(false);
+    hideFeed.apply(readSettings({ filterActions: { hideMilestones: "fade" } }));
+    expect(
+      element("education-art").hasAttribute("data-cleanin-faded-media"),
+    ).toBe(true);
+    expect(
+      element("position-art").hasAttribute("data-cleanin-faded-media"),
+    ).toBe(true);
+    expect(element("education").style.opacity).toBe("");
+    hideFeed.apply(readSettings({}));
+    expect(
+      element("education-art").hasAttribute("data-cleanin-faded-media"),
+    ).toBe(false);
+    expect(
+      document.querySelectorAll("[data-cleanin-media-marker]"),
+    ).toHaveLength(0);
+  } finally {
+    hideFeed.clearMediaFilters();
+  }
+});

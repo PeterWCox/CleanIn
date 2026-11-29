@@ -121,6 +121,7 @@ const defaultSettings = {
   hideNewPositionPosts: false, // Retired; retained for legacy backup compatibility.
   hidePromoted: true,
   hidePromotedBy: true,
+  hideMilestones: false,
   hidePhotos: false,
   hideVideos: false,
   hideLinkedInNews: true,
