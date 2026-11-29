@@ -202,9 +202,9 @@ it.each([1, 2, 5])("collapses the entire %i-photo attachment with its overlays a
   }
 });
 
-it("filters milestone artwork while keeping post text and captions visible", () => {
+it("filters milestone artwork and its caption while keeping post text visible", () => {
   document.body.innerHTML = `<main data-component-type="LazyColumn">
-    <article id="education"><p>Back to academics!</p><a id="education-art" style="aspect-ratio: 1.66667"><figure><img alt="View celebration image"></figure></a><p>Celebrating an educational milestone</p></article>
+    <article id="education"><p>Back to academics!</p><div id="education-art" style="display:flex;flex-direction:column;align-items:center"><a style="aspect-ratio: 1.66667"><figure><img alt="View celebration image"></figure></a><a href="/feed/update/urn:li:activity:123"><p>Celebrating an educational milestone</p></a></div></article>
     <article id="position"><p>Starting a new position</p><figure id="position-art"><img alt="View celebration image"></figure></article>
     <article id="ordinary"><p>Starting a new position</p><figure id="photo"><img src="/feedshare-shrink/photo.jpg"></figure></article>
   </main>`;
@@ -224,7 +224,10 @@ it("filters milestone artwork while keeping post text and captions visible", () 
     }
     const marker = element("education-art")
       .previousElementSibling as HTMLElement;
+    expect(marker.textContent).toBe("Show Milestone");
+    expect(marker.parentElement).toBe(element("education"));
     marker.click();
+    expect(marker.textContent).toBe("Hide Milestone");
     expect(
       element("education-art").hasAttribute("data-cleanin-hidden-media"),
     ).toBe(false);

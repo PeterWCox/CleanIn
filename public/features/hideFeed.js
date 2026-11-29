@@ -67,6 +67,8 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
           [${FADED_MEDIA}] { opacity: 0.4 !important; }
           [${MARKER}] {
             display: inline-grid;
+            align-self: flex-start;
+            justify-self: start;
             place-items: center;
             box-sizing: border-box;
             inline-size: 56px;
@@ -120,7 +122,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
 
   function updateMediaMarkers() {
     const filtered = new Map();
-    if (milestoneAction !== 'show') collectMedia(`:is(a:has(> figure > ${CELEBRATION_IMAGE}):not(:has(p, h1, h2, h3)), figure:has(> ${CELEBRATION_IMAGE}), ${CELEBRATION_IMAGE})`, 'milestone artwork', milestoneAction, filtered);
+    collectMilestones(filtered);
     if (videoAction !== 'show') collectMedia(VIDEO, 'video', videoAction, filtered);
     if (photoAction !== 'show') {
       collectDocumentPreviews(filtered);
@@ -171,6 +173,23 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
     }
   }
 
+  function collectMilestones(filtered) {
+    if (milestoneAction === 'show') return;
+    const selector = `:is(a:has(> figure > ${CELEBRATION_IMAGE}):not(:has(p, h1, h2, h3)), figure:has(> ${CELEBRATION_IMAGE}), ${CELEBRATION_IMAGE})`;
+    collectMedia(selector, 'Milestone', milestoneAction, filtered);
+    for (const [artwork, entry] of [...filtered]) {
+      const parent = artwork.parentElement;
+      const caption = 'a[href*="/feed/update/"]:has(> p)';
+      // LinkedIn groups the artwork and its generated caption in a dedicated div.
+      if (!parent?.matches('div:not([role])') || !parent.querySelector(`:scope > ${caption}`)) continue;
+      const children = [...parent.children].filter((child) => !child.hasAttribute(MARKER));
+      if (!children.every((child) => child === artwork || child.matches(caption))) continue;
+      if ([...parent.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())) continue;
+      filtered.delete(artwork);
+      filtered.set(parent, entry);
+    }
+  }
+
   function collectDocumentPreviews(filtered) {
     for (const slide of document.querySelectorAll(DOCUMENT_SLIDE)) {
       const post = slide.closest(FEED_POST);
@@ -215,7 +234,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
 
   function collectMedia(selector, label, action, filtered) {
     for (const media of document.querySelectorAll(selector)) {
-      if (label !== 'milestone artwork' && (media.matches(CELEBRATION_IMAGE) || media.querySelector(CELEBRATION_IMAGE))) continue;
+      if (label !== 'Milestone' && (media.matches(CELEBRATION_IMAGE) || media.querySelector(CELEBRATION_IMAGE))) continue;
       const scope = media.parentElement?.closest(MEDIA_SCOPE);
       if (!scope || media.parentElement.closest(selector)) continue;
       const wrapper = getSizedMediaWrapper(media, scope, label === 'video');

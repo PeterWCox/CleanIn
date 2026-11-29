@@ -93,3 +93,5 @@ The dashboard confirmed version 2.0.0 is published. Saved a new listing draft wi
 - Hidden photo grids and photos with credentials or tagged-person controls now collapse their full attachment space; revealing restores the complete attachment.
 
 - Added an independent Show, Fade or Hide filter for LinkedIn milestone celebration artwork, keeping post text visible. Defaults to Show.
+
+- Milestone reveal buttons align with other media controls, use “Show Milestone”, and collapse the generated caption together with the artwork.
