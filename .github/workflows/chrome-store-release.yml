@@ -5,7 +5,6 @@ on:
     inputs:
       mode:
         type: string
-        default: status
         required: true
   workflow_dispatch:
     inputs:
