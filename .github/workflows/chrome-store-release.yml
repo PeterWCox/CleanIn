@@ -1,6 +1,12 @@
 name: Chrome Web Store release
 
 on:
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: status
+        required: true
   workflow_dispatch:
     inputs:
       mode:
@@ -27,6 +33,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && github.ref || 'refs/heads/codex/dev' }}
 
       - name: Install Node.js 24
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6

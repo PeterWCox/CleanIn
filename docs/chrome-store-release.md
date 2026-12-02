@@ -1,7 +1,7 @@
 # Chrome Web Store releases
 
 Run **Actions → Chrome Web Store release → Run workflow** on the branch to release.
-The workflow builds that exact branch with frozen dependencies. Existing build-only automation stays unchanged.
+CleanIn releases build `codex/dev` by default, including when launched from the default `main` branch. A manual run on another non-main branch builds that selected branch with frozen dependencies. The `main` workflow delegates to the release workflow on `codex/dev` because the application branches have diverged. Existing build-only automation stays unchanged.
 
 - `status` (default): read current store status and verify authentication; no build or upload.
 - `upload`: build and save a new draft ZIP; do not submit for review.
