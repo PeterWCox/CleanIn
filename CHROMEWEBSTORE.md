@@ -102,4 +102,4 @@ Manual status, draft-upload and submit-for-review operations are defined in `.gi
 
 ## Draft package 2.0.1 — 2 December 2026
 
-Patch version bump for the latest committed extension build, prepared for API draft upload only. No permission changes or review submission. Existing uncommitted local changes are excluded.
+Patch version bump for the latest committed extension build. Chrome Web Store API confirmed draft package 2.0.1 uploaded successfully (`SUCCEEDED`) on 2 December 2026. No permission changes or review submission. Existing uncommitted local changes are excluded.

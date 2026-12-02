@@ -17,7 +17,7 @@ function mock(responses) {
 }
 
 test('status is read-only and sends authorization', async () => {
-  const api = mock([{ body: { uploadState: 'SUCCESS' } }]);
+  const api = mock([{ body: { uploadState: 'SUCCEEDED' } }]);
   await release(config, api);
   assert.equal(api.calls.length, 1);
   assert.match(api.calls[0].url, /:fetchStatus$/);
@@ -38,9 +38,9 @@ for (const scenario of ['upload', 'publish', 'failed', 'timeout', 'http']) {
     await writeFile(zip, 'test ZIP payload');
     try {
       const responses = scenario === 'http' ? [{ status: 403, body: { error: 'denied' } }]
-        : scenario === 'failed' ? [{ body: { uploadState: 'FAILURE' } }]
+        : scenario === 'failed' ? [{ body: { uploadState: 'FAILED' } }]
         : scenario === 'timeout' ? Array.from({ length: 31 }, () => ({ body: { uploadState: 'IN_PROGRESS' } }))
-        : [{ body: { uploadState: 'IN_PROGRESS' } }, { body: { uploadState: 'SUCCESS' } }, ...(scenario === 'publish' ? [{ body: { state: 'PENDING_REVIEW' } }] : [])];
+        : [{ body: { uploadState: 'IN_PROGRESS' } }, { body: { uploadState: 'SUCCEEDED' } }, ...(scenario === 'publish' ? [{ body: { state: 'PENDING_REVIEW' } }] : [])];
       const api = mock(responses);
       const result = release({ ...config, zip, mode: scenario === 'upload' ? 'upload' : 'publish' }, api);
       if (['failed', 'timeout', 'http'].includes(scenario)) {

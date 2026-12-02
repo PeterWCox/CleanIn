@@ -18,7 +18,7 @@ export async function release({ token, publisher, item, mode, zip }, { request =
     await sleep(10_000);
     result = await call(`${base}:fetchStatus`);
   }
-  if (result.uploadState !== 'SUCCESS') throw new Error(`Upload did not succeed: ${JSON.stringify(result)}`);
+  if (result.uploadState !== 'SUCCEEDED') throw new Error(`Upload did not succeed: ${JSON.stringify(result)}`);
   if (mode === 'publish') {
     return call(`${base}:publish`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ publishType: 'DEFAULT_PUBLISH' }) });
   }
