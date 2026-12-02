@@ -1,0 +1,21 @@
+name: Chrome Web Store release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Release codex/dev: status checks access; upload saves a draft; publish submits for review'
+        type: choice
+        default: status
+        options: [status, upload, publish]
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  release:
+    uses: PeterWCox/CleanIn/.github/workflows/chrome-store-release.yml@codex/dev
+    with:
+      mode: ${{ inputs.mode }}
