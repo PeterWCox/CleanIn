@@ -99,3 +99,7 @@ The dashboard confirmed version 2.0.0 is published. Saved a new listing draft wi
 ## GitHub Actions API releases — 2 December 2026
 
 Manual status, draft-upload and submit-for-review operations are defined in `.github/workflows/chrome-store-release.yml`. See [credential setup and release instructions](docs/chrome-store-release.md). Account linkage and repository variables must be configured before API use. No store upload or submission was performed as part of adding this workflow.
+
+## Draft package 2.0.1 — 2 December 2026
+
+Patch version bump for the latest committed extension build, prepared for API draft upload only. No permission changes or review submission. Existing uncommitted local changes are excluded.
