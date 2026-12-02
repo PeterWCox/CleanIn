@@ -1,0 +1,40 @@
+# Chrome Web Store releases
+
+Run **Actions → Chrome Web Store release → Run workflow** on the branch to release.
+The workflow builds that exact branch with frozen dependencies. Existing build-only automation stays unchanged.
+
+- `status` (default): read current store status and verify authentication; no build or upload.
+- `upload`: build and save a new draft ZIP; do not submit for review.
+- `publish`: build, upload, then submit for review with automatic publication after approval.
+
+Increase the production manifest version before uploading. ZIP uploads do not update listing text, screenshots, privacy disclosures or visibility. Complete those in the dashboard first. A successful submission is not proof of approval or publication; run `status` or check the dashboard later. Upload processing is polled for up to five minutes and any failure prevents submission. Runs are serialized per repository.
+
+## One-time account setup
+
+Chosen project: `monzobudgetapp` (project number `1091148975463`).
+
+Authentication uses GitHub OIDC / Google Workload Identity Federation through a service account. No private key or refresh token is stored in GitHub.
+
+1. In the chosen Google Cloud project, enable **Chrome Web Store API**, **IAM Service Account Credentials API**, **Security Token Service API**, and **IAM API** as needed.
+2. Create a service account named `chrome-store-publisher`; it needs no project-wide role.
+3. In [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole), add its email under **Account → service account**. One service account can manage both extensions when they share a publisher. Read the publisher ID from **Publisher → Settings**; do not assume the dashboard URL is the API publisher ID.
+4. Create a Workload Identity Pool and an OIDC provider with issuer `https://token.actions.githubusercontent.com`. Map `google.subject=assertion.sub`, `attribute.repository_id=assertion.repository_id`, and `attribute.repository_owner_id=assertion.repository_owner_id`.
+5. Restrict the provider condition to PeterWCox’s numeric GitHub owner ID (`51972024`) and repository IDs. For a shared pool, permit only CleanIn (`1202779578`) and TLDA (`1432985192`). Also restrict `assertion.ref` to the release branches (`refs/heads/main` and `refs/heads/codex/dev`) and `assertion.workflow_ref` to each repository's `.github/workflows/chrome-store-release.yml` on those branches. These restrictions are enforced by Google, not caller-controlled workflow inputs.
+6. On the service account, grant **Workload Identity User** (`roles/iam.workloadIdentityUser`) separately to each repository principal set: `principalSet://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/attribute.repository_id/REPOSITORY_ID`. Do not grant a project-wide role or trust the whole pool.
+7. Add these **repository Actions variables** in both GitHub repositories (Settings → Secrets and variables → Actions → Variables):
+
+| Variable | Value |
+| --- | --- |
+| `CWS_WORKLOAD_IDENTITY_PROVIDER` | `projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/providers/PROVIDER_ID` |
+| `CWS_SERVICE_ACCOUNT` | Service account email |
+| `CWS_PUBLISHER_ID` | Publisher ID from the dashboard |
+
+The workflow pins this repository's item ID to `nhnfpheccmajiphgfdehelakpblamgjp`. If the extensions have different publishers, configure separate service accounts/providers and variables.
+
+After propagation, run `status` first. Then run `upload` when ready for a draft, or explicitly choose `publish` for review and publication. Ordinary pushes never upload or submit.
+
+## References
+
+- [Chrome API setup and upload semantics](https://developer.chrome.com/docs/webstore/using-api)
+- [Chrome service account linkage](https://developer.chrome.com/docs/webstore/service-accounts)
+- [Google GitHub auth and federation setup](https://github.com/google-github-actions/auth#setup)

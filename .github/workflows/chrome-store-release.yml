@@ -1,0 +1,112 @@
+name: Chrome Web Store release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'status checks access; upload saves a draft; publish submits for review and publishes after approval'
+        type: choice
+        default: status
+        options: [status, upload, publish]
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: chrome-web-store-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Node.js 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - name: Install Bun 1.4.4
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install pnpm dependencies
+        if: inputs.mode != 'status'
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Chrome extension
+        if: inputs.mode != 'status'
+        run: pnpm run build
+        env:
+          CLEANIN_PRODUCTION: '1'
+          CLEANIN_OUT_DIR: dist
+
+      - name: Validate extension files
+        if: inputs.mode != 'status'
+        run: |
+          test -f dist/manifest.json
+          version="$(node -p "require('./dist/manifest.json').version")"
+          test "$version" = "$(node -p "require('./public/manifest.json').version")"
+          test "$version" = "$(node -p "require('./package.json').version")"
+          find dist -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          git diff --check
+
+      - name: Create Chrome Web Store ZIP
+        if: inputs.mode != 'status'
+        run: |
+          version="$(node -p "require('./dist/manifest.json').version")"
+          mkdir -p "$GITHUB_WORKSPACE/artifacts"
+          cd dist
+          zip -r "$GITHUB_WORKSPACE/artifacts/cleanin-chrome-store-v${version}.zip" . -x "*.DS_Store" "__MACOSX/*" "*.map"
+
+      - name: Test Chrome Web Store client
+        run: node --test scripts/chrome-store.test.mjs
+
+      - name: Check publishing configuration
+        env:
+          PROVIDER: ${{ vars.CWS_WORKLOAD_IDENTITY_PROVIDER }}
+          ACCOUNT: ${{ vars.CWS_SERVICE_ACCOUNT }}
+          PUBLISHER: ${{ vars.CWS_PUBLISHER_ID }}
+        run: |
+          for name in PROVIDER ACCOUNT PUBLISHER; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing publishing configuration ($name). See docs/chrome-store-release.md."
+              exit 1
+            fi
+          done
+
+      - name: Authenticate to Chrome Web Store
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.CWS_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.CWS_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+          export_environment_variables: false
+
+      - name: Run Chrome Web Store operation
+        env:
+          CWS_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: nhnfpheccmajiphgfdehelakpblamgjp
+          CWS_MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$CWS_MODE" != status ]; then
+            packages=(artifacts/*.zip)
+            test "${#packages[@]}" -eq 1
+            export CWS_ZIP="${packages[0]}"
+          fi
+          node scripts/chrome-store.mjs

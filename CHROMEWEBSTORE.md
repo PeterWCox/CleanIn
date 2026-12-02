@@ -95,3 +95,7 @@ The dashboard confirmed version 2.0.0 is published. Saved a new listing draft wi
 - Added an independent Show, Fade or Hide filter for LinkedIn milestone celebration artwork, keeping post text visible. Defaults to Show.
 
 - Milestone reveal buttons align with other media controls, use “Show Milestone”, and collapse the generated caption together with the artwork.
+
+## GitHub Actions API releases — 2 December 2026
+
+Manual status, draft-upload and submit-for-review operations are defined in `.github/workflows/chrome-store-release.yml`. See [credential setup and release instructions](docs/chrome-store-release.md). Account linkage and repository variables must be configured before API use. No store upload or submission was performed as part of adding this workflow.
