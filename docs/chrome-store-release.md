@@ -20,7 +20,8 @@ Configured on 2 December 2026:
 - Provider: `projects/1091148975463/locations/global/workloadIdentityPools/chrome-store-github/providers/github`.
 - Both repository-specific Workload Identity User bindings are installed, restricted by the provider to the release workflows and branches below.
 - `CWS_WORKLOAD_IDENTITY_PROVIDER` and `CWS_SERVICE_ACCOUNT` repository variables are set in both repositories.
-- Pending: dashboard service-account linkage, confirmed publisher ID / `CWS_PUBLISHER_ID`, and a successful live `status` run.
+- Dashboard service account linked to publisher `752aa291-dc26-4c32-8970-5fc1f666f34e`; `CWS_PUBLISHER_ID` is configured in both repositories.
+- Live OIDC authentication and Chrome Store status query passed: [verification run](https://github.com/PeterWCox/CleanIn/actions/runs/46876416059). No ZIP was uploaded and no review submission was made.
 
 Authentication uses GitHub OIDC / Google Workload Identity Federation through a service account. No private key or refresh token is stored in GitHub.
 
