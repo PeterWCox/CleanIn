@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — CleanIn
 
-Last updated: 2026-11-30
+Last updated: 2026-12-04
 
 ## Store listing
 
@@ -103,3 +103,7 @@ Manual status, draft-upload and submit-for-review operations are defined in `.gi
 ## Draft package 2.0.1 — 2 December 2026
 
 Patch version bump for the latest committed extension build. Chrome Web Store API confirmed draft package 2.0.1 uploaded successfully (`SUCCEEDED`) on 2 December 2026. No permission changes or review submission. Existing uncommitted local changes are excluded.
+
+## Development copy — 4 December 2026
+
+- Hidden media and milestone reveal buttons now use “Show” and “Hide”. Refresh any feed screenshots showing the previous labels before the next listing update.

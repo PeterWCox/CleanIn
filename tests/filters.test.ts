@@ -106,7 +106,7 @@ it("fades media independently and preserves click-to-show for collapsed attachme
       false,
     );
     const marker = element("video").previousElementSibling as HTMLElement;
-    expect(marker.textContent).toBe("Show video");
+    expect(marker.textContent).toBe("Show");
     marker.click();
     expect(element("video").hasAttribute("data-cleanin-hidden-media")).toBe(
       false,
@@ -185,7 +185,7 @@ it.each([1, 2, 5])("collapses the entire %i-photo attachment with its overlays a
     const marker = attachment.previousElementSibling as HTMLElement;
     expect(attachment.hasAttribute("data-cleanin-hidden-media")).toBe(true);
     expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(1);
-    expect(marker.textContent).toBe(count > 1 ? "Show photos" : "Show photo");
+    expect(marker.textContent).toBe("Show");
     expect(element("caption").hasAttribute("data-cleanin-hidden-media")).toBe(false);
     expect(element("reactions").hasAttribute("data-cleanin-hidden-media")).toBe(false);
     marker.click();
@@ -224,10 +224,10 @@ it("filters milestone artwork and its caption while keeping post text visible", 
     }
     const marker = element("education-art")
       .previousElementSibling as HTMLElement;
-    expect(marker.textContent).toBe("Show Milestone");
+    expect(marker.textContent).toBe("Show");
     expect(marker.parentElement).toBe(element("education"));
     marker.click();
-    expect(marker.textContent).toBe("Hide Milestone");
+    expect(marker.textContent).toBe("Hide");
     expect(
       element("education-art").hasAttribute("data-cleanin-hidden-media"),
     ).toBe(false);

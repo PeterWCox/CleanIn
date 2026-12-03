@@ -155,7 +155,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
       marker.type = 'button';
       marker.setAttribute(MARKER, '');
       marker.setAttribute('aria-expanded', 'false');
-      marker.textContent = `Show ${label}`;
+      marker.textContent = 'Show';
       marker.addEventListener('click', (event) => {
         event.stopPropagation();
         const expanded = media.hasAttribute(HIDDEN_MEDIA);
@@ -165,7 +165,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
         }
         media.toggleAttribute(HIDDEN_MEDIA, !expanded);
         marker.setAttribute('aria-expanded', String(expanded));
-        marker.textContent = `${expanded ? 'Hide' : 'Show'} ${label}`;
+        marker.textContent = expanded ? 'Hide' : 'Show';
       });
       media.before(marker);
       media.setAttribute(HIDDEN_MEDIA, '');
