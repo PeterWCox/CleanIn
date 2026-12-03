@@ -16,6 +16,7 @@ import {
   Megaphone,
   Image,
   Video,
+  Link,
   Newspaper,
   Puzzle,
   PanelRight,
@@ -151,6 +152,7 @@ export function App({ store, version, beta, initialTab = "feed" }: AppProps) {
             {row("Milestones", "hideMilestones", <Flag />)}
             {row("Photos", "hidePhotos", <Image />)}
             {row("Videos", "hideVideos", <Video />)}
+            {row("Links", "hideLinks", <Link />)}
           </TabsContent>
           <TabsContent value="sidebar">
             {row("News", "hideLinkedInNews", <Newspaper />)}

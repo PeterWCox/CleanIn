@@ -124,6 +124,7 @@ const defaultSettings = {
   hideMilestones: false,
   hidePhotos: false,
   hideVideos: false,
+  hideLinks: false,
   hideLinkedInNews: true,
   hidePuzzles: true,
   hideSidebarAds: true,

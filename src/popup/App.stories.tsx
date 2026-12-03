@@ -43,6 +43,14 @@ export const Feed: Story = {
     await expect(suggested).toHaveValue("fade");
     await userEvent.selectOptions(photos, "show");
     await userEvent.selectOptions(suggested, "hide");
+    const links = canvas.getByRole("combobox", { name: "Links" });
+    await expect(links).toHaveValue("show");
+    await userEvent.selectOptions(links, "fade");
+    await expect(links).toHaveValue("fade");
+    await userEvent.selectOptions(links, "hide");
+    await expect(links).toHaveValue("hide");
+    await userEvent.selectOptions(links, "show");
+    await expect(links).toHaveValue("show");
   },
 };
 export const Sidebar: Story = { args: { initialTab: "sidebar" } };

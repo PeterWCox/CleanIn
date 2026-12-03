@@ -250,3 +250,34 @@ it("filters milestone artwork and its caption while keeping post text visible", 
     hideFeed.clearMediaFilters();
   }
 });
+
+
+it("controls link previews independently while preserving inline links and post text", () => {
+  document.body.innerHTML = `<main><article><p id="text">Post text <a id="inline" href="https://example.com">Read more</a></p>
+    <a id="preview" href="https://www.linkedin.com/safety/go/?url=https%3A%2F%2Fexample.com"><div><figure><img src="/feedshare-shrink/preview.jpg"></figure><div><p>Article title</p><p>example.com</p></div></div></a>
+    <div id="reactions"><button>Comment</button></div>
+  </article></main>`;
+  const { hideFeed } = loadFilters();
+  try {
+    hideFeed.apply(readSettings({ filterActions: { hidePhotos: "hide" } }));
+    expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(0);
+    hideFeed.apply(readSettings({ filterActions: { hideLinks: "hide", hidePhotos: "hide" } }));
+    const preview = element("preview");
+    const marker = preview.previousElementSibling as HTMLElement;
+    expect(preview.hasAttribute("data-cleanin-hidden-media")).toBe(true);
+    expect(marker.textContent).toBe("Show");
+    expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(1);
+    for (const id of ["text", "inline", "reactions"]) expect(element(id).hasAttribute("data-cleanin-hidden-media")).toBe(false);
+    marker.click();
+    expect(marker.textContent).toBe("Hide");
+    expect(preview.hasAttribute("data-cleanin-hidden-media")).toBe(false);
+    marker.click();
+    expect(preview.hasAttribute("data-cleanin-hidden-media")).toBe(true);
+    hideFeed.apply(readSettings({ filterActions: { hideLinks: "fade" } }));
+    expect(preview.hasAttribute("data-cleanin-hidden-media")).toBe(false);
+    expect(preview.hasAttribute("data-cleanin-faded-media")).toBe(true);
+    expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(0);
+    hideFeed.apply(readSettings({}));
+    expect(preview.hasAttribute("data-cleanin-faded-media")).toBe(false);
+  } finally { hideFeed.clearMediaFilters(); }
+});

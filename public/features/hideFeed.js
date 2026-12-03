@@ -37,7 +37,8 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   const DOCUMENT_SLIDE = 'img:is([src*="/feedshare-document-images"], [src*="/ads-document-images"], [srcset*="/feedshare-document-images"], [srcset*="/ads-document-images"])';
   const DOCUMENT_PREVIEW = 'div:has(> div > button[aria-label="Full screen" i])';
   const EVENT_COVER = 'img:is([src*="/video-liveannouncement-"], [srcset*="/video-liveannouncement-"])';
-  const MEDIA = `${PHOTO}, ${VIDEO}, ${PHOTO_TILE}, ${PLAY_VIDEO}, ${MORE_PHOTOS_LABEL}, ${DOCUMENT_SLIDE}, ${EVENT_COVER}, ${CELEBRATION_IMAGE}`;
+  const LINK_PREVIEW = ':is(.update-components-article, .feed-shared-article, a[href*="/safety/go/"]:has(> div > figure):has(p))';
+  const MEDIA = `${PHOTO}, ${VIDEO}, ${PHOTO_TILE}, ${PLAY_VIDEO}, ${MORE_PHOTOS_LABEL}, ${DOCUMENT_SLIDE}, ${EVENT_COVER}, ${CELEBRATION_IMAGE}, ${LINK_PREVIEW}`;
   const MARKER = 'data-cleanin-media-marker';
   const HIDDEN_MEDIA = 'data-cleanin-hidden-media';
   const FADED_MEDIA = 'data-cleanin-faded-media';
@@ -49,17 +50,20 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   let milestoneAction = 'show';
   let photoAction = 'show';
   let videoAction = 'show';
+  let linkAction = 'show';
 
   function applyMediaFilters(settings) {
     const milestones = CleanInFeatures.getFilterAction(settings, 'hideMilestones', false);
     const photos = CleanInFeatures.getFilterAction(settings, 'hidePhotos', false);
+    const links = CleanInFeatures.getFilterAction(settings, 'hideLinks', false);
     const videos = CleanInFeatures.getFilterAction(settings, 'hideVideos', false);
-    if (milestones === milestoneAction && photos === photoAction && videos === videoAction) return;
+    if (milestones === milestoneAction && photos === photoAction && videos === videoAction && links === linkAction) return;
     milestoneAction = milestones;
     photoAction = photos;
     videoAction = videos;
+    linkAction = links;
 
-    if ([milestones, photos, videos].some((action) => action !== 'show')) {
+    if ([milestones, photos, videos, links].some((action) => action !== 'show')) {
       if (!mediaObserver) {
         const sheet = new CSSStyleSheet();
         sheet.replaceSync(`
@@ -99,7 +103,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ['src', 'srcset', 'aria-label', 'alt'],
+        attributeFilter: ['src', 'srcset', 'aria-label', 'alt', 'href'],
       });
     } else {
       mediaObserver?.disconnect();
@@ -112,7 +116,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
 
   function affectsMedia(record) {
     if (record.type === 'attributes') {
-      return record.target.matches(`img, [role="region"], button, ${MORE_PHOTOS_LABEL}`) && !record.target.hasAttribute(MARKER);
+      return record.target.matches(`img, a, [role="region"], button, ${MORE_PHOTOS_LABEL}`) && !record.target.hasAttribute(MARKER);
     }
     if ([...record.removedNodes].some((node) => node instanceof Element && node.hasAttribute(MARKER))) return true;
     return [...record.addedNodes, ...record.removedNodes].some((node) =>
@@ -123,6 +127,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   function updateMediaMarkers() {
     const filtered = new Map();
     collectMilestones(filtered);
+    if (linkAction !== 'show') collectMedia(LINK_PREVIEW, 'link', linkAction, filtered);
     if (videoAction !== 'show') collectMedia(VIDEO, 'video', videoAction, filtered);
     if (photoAction !== 'show') {
       collectDocumentPreviews(filtered);
@@ -228,12 +233,13 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   }
 
   function isPhotoTile(element) {
-    return !element.querySelector(CELEBRATION_IMAGE) && element.matches(PHOTO_TILE) && (element.querySelector(PHOTO_IMAGE) ||
+    return !element.closest(LINK_PREVIEW) && !element.querySelector(CELEBRATION_IMAGE) && element.matches(PHOTO_TILE) && (element.querySelector(PHOTO_IMAGE) ||
       (element.hostname === location.hostname && element.pathname === location.pathname));
   }
 
   function collectMedia(selector, label, action, filtered) {
     for (const media of document.querySelectorAll(selector)) {
+      if (label !== 'link' && media.closest(LINK_PREVIEW)) continue;
       if (label !== 'Milestone' && (media.matches(CELEBRATION_IMAGE) || media.querySelector(CELEBRATION_IMAGE))) continue;
       const scope = media.parentElement?.closest(MEDIA_SCOPE);
       if (!scope || media.parentElement.closest(selector)) continue;

@@ -6,6 +6,7 @@ const filterDefaults = {
   hideMilestones: false,
   hidePhotos: false,
   hideVideos: false,
+  hideLinks: false,
   hideLinkedInNews: true,
   hidePuzzles: true,
   hideSidebarAds: true,
@@ -54,7 +55,10 @@ export function getFilterAction(
   if (!settings[key]) return "show";
   // Legacy transparent mode only applied to cards, leaving attachments collapsed.
   const attachment =
-    key === "hidePhotos" || key === "hideVideos" || key === "hideMilestones";
+    key === "hidePhotos" ||
+    key === "hideVideos" ||
+    key === "hideLinks" ||
+    key === "hideMilestones";
   return settings.transparentMode && !attachment ? "fade" : "hide";
 }
 

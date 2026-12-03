@@ -59,6 +59,7 @@ describe("preferences persistence", () => {
     const settings = readSettings({
       transparentMode: true,
       hidePhotos: true,
+      hideLinks: true,
       hidePromotedBy: false,
       filterActions: {
         hidePromoted: "unknown",
@@ -70,6 +71,7 @@ describe("preferences persistence", () => {
     expect(getFilterAction(settings, "hidePromoted")).toBe("fade");
     expect(getFilterAction(settings, "hidePromotedBy")).toBe("show");
     expect(getFilterAction(settings, "hidePhotos")).toBe("hide");
+    expect(getFilterAction(settings, "hideLinks")).toBe("hide");
     expect(getFilterAction(settings, "hideNewPositionPosts")).toBe("show");
     expect(getFilterAction(settings, "hidePuzzles")).toBe("hide");
     expect(settings.filterActions).toEqual({ hidePuzzles: "hide" });
@@ -88,24 +90,24 @@ describe("preferences persistence", () => {
       ),
     );
     await controller.update(
-      actionPatch(controller.getSnapshot().settings, "hideVideos", "fade"),
+      actionPatch(controller.getSnapshot().settings, "hideLinks", "fade"),
     );
     const backup = await controller.exportData();
     await controller.importData({ hideSuggested: false });
     expect(getFilterAction(await store.read(), "hideSuggested")).toBe("show");
-    expect(getFilterAction(await store.read(), "hideVideos")).toBe("fade");
+    expect(getFilterAction(await store.read(), "hideLinks")).toBe("fade");
     await controller.importData(backup);
     expect(await store.read()).toEqual(backup);
     expect(backup).toMatchObject({
       hideSuggested: true,
       hidePromoted: false,
       hidePromotedBy: false,
-      hideVideos: true,
+      hideLinks: true,
       filterActions: {
         hideSuggested: "hide",
         hidePromoted: "show",
         hidePromotedBy: "show",
-        hideVideos: "fade",
+        hideLinks: "fade",
       },
     });
   });

@@ -21,6 +21,7 @@ Choose what stays in view
 • Milestone artwork, including education updates and new positions
 • Photos in posts and comments
 • Videos in posts and comments
+• Link preview cards, independently from photos and inline text links
 • Sidebar News, Puzzles and ads
 
 Set each filter to Show, Fade or Hide. Keep content as it is, dim it so it draws less attention, or remove it from view. Hidden photos and videos have a reveal button so you can open them when you choose.
@@ -107,3 +108,7 @@ Patch version bump for the latest committed extension build. Chrome Web Store AP
 ## Development copy — 4 December 2026
 
 - Hidden media and milestone reveal buttons now use “Show” and “Hide”. Refresh any feed screenshots showing the previous labels before the next listing update.
+
+## Development feature — 4 December 2026
+
+- Added an independent Links Show/Fade/Hide setting, defaulting to Show. Hide collapses the complete article preview behind Show/Hide while preserving post text and inline links. Refresh Feed popup screenshots for the new Links row.
