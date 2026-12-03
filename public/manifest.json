@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "CleanIn - Hide promoted/suggested posts on LinkedIn, ads & photos & videos",
+  "name": "CleanIn - Hide LinkedIn ads, photos, videos & link previews",
   "short_name": "CleanIn",
   "version": "2.0.1",
-  "description": "Hide suggested, promoted, and promoted-by posts on your LinkedIn feed.",
+  "description": "Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.",
   "permissions": [
     "scripting",
     "storage"
