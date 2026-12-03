@@ -53,3 +53,7 @@ After propagation, run `status` first. For a manual release, run `upload` for a 
 ### Automatic versions
 
 Every push to the release branch runs the publishing workflow. Release builds add the workflow run number to the checked-in patch version, so no manual version bump is needed. Retries of the same run reuse its version. Source files are updated only in the CI checkout; no bot commit is created. Keep the checked-in version baseline stable between releases. Status checks do not change versions.
+
+## Publisher correction — 4 December 2026
+
+CleanIn now belongs to publisher `d2e5a3e3-751f-40c7-b1e1-4872e8578316`, shared with TLDA. Updated the CleanIn repository variable after the initial release received a 403 for the previous publisher. A read-only Chrome Store status check confirmed access to CleanIn under the current publisher: https://github.com/PeterWCox/CleanIn/actions/runs/47170263182. The original setup values above are historical.
