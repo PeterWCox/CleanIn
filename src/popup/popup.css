@@ -1,0 +1,44 @@
+@import "@petercoxhatesbridges/extension-ui/styles.css";
+@font-face {
+  font-family: "CleanIn Logo";
+  src: url("/fonts/bree-serif-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "CleanIn UI";
+  src: url("/fonts/nunito-sans-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+.cleanin-shell {
+  --extension-ui-brand: #0a66c2;
+  --extension-ui-primary: #0a66c2;
+  --extension-ui-primary-foreground: #fff;
+  --extension-ui-ring: #0a66c2;
+  --extension-ui-action: #0a66c2;
+  --extension-ui-nav-surface: #e9f3ff;
+  --extension-ui-font: "CleanIn UI", system-ui, sans-serif;
+  --extension-ui-heading-font: "CleanIn UI", system-ui, sans-serif;
+  --extension-ui-wordmark-font: "CleanIn Logo", Georgia, serif;
+  --extension-ui-wordmark-tracking: -0.02em;
+}
+.cleanin-setting {
+  padding: 12px 0;
+}
+.cleanin-setting:not(:has(+ .ext-settings-section:not(.cleanin-setting))) {
+  border-bottom: 1px solid #e5e5e5;
+}
+.cleanin-setting + .cleanin-setting {
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: 0;
+}
+.cleanin-error {
+  margin-top: 12px;
+}
+
+.cleanin-setting .ext-filter-action-field {
+  padding: 0;
+  border: 0;
+}

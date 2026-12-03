@@ -1,0 +1,44 @@
+{
+  "name": "cleanin",
+  "version": "2.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 11016 --strictPort",
+    "dev:extension": "bun run dev/watch-extension.mjs",
+    "build": "vite build",
+    "test": "bun test tests/background.test.cjs && vitest run --project unit",
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev --host 127.0.0.1 --port 16016 --exact-port",
+    "build-storybook": "storybook build",
+    "test:stories": "vitest run --project storybook"
+  },
+  "dependencies": {
+    "@petercoxhatesbridges/extension-ui": "file:vendor/petercoxhatesbridges-extension-ui-0.2.16.tgz",
+    "lucide-react": "^1.31.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/addon-mcp": "^11.0.0",
+    "@storybook/addon-vitest": "^11.0.0",
+    "@storybook/react-vite": "^11.0.0",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/browser-playwright": "^4.1.12",
+    "happy-dom": "^20.11.1",
+    "playwright": "^1.64.1",
+    "prettier": "^3.9.6",
+    "storybook": "^11.0.0",
+    "typescript": "^5.9.2",
+    "vite": "^7.0.0",
+    "vitest": "^4.1.10"
+  },
+  "packageManager": "pnpm@12.15.0"
+}
