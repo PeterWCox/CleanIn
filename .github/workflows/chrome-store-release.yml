@@ -16,6 +16,10 @@ on:
         default: status
         options: [status, upload, publish]
         required: true
+      replace_pending_review:
+        description: 'Cancel the pending review before publishing this selected revision'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -111,6 +115,16 @@ jobs:
           access_token_scopes: https://www.googleapis.com/auth/chromewebstore
           create_credentials_file: false
           export_environment_variables: false
+
+      - name: Replace pending review when explicitly requested
+        if: inputs.replace_pending_review && env.CWS_MODE == 'publish'
+        env:
+          CWS_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+        run: |
+          curl --fail-with-body --silent --show-error -X POST \
+            -H "Authorization: Bearer $CWS_ACCESS_TOKEN" \
+            "https://chromewebstore.googleapis.com/v2/publishers/$CWS_PUBLISHER_ID/items/nhnfpheccmajiphgfdehelakpblamgjp:cancelSubmission"
 
       - name: Run Chrome Web Store operation
         env:

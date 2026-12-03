@@ -57,3 +57,7 @@ Every push to the release branch runs the publishing workflow. Release builds ad
 ## Publisher correction — 4 December 2026
 
 CleanIn now belongs to publisher `d2e5a3e3-751f-40c7-b1e1-4872e8578316`, shared with TLDA. Updated the CleanIn repository variable after the initial release received a 403 for the previous publisher. A read-only Chrome Store status check confirmed access to CleanIn under the current publisher: https://github.com/PeterWCox/CleanIn/actions/runs/47170263182. The original setup values above are historical.
+
+### Replacing a pending review
+
+The store blocks new uploads while review is pending. When intentionally replacing that submission, manually run `publish` on `main` with `replace_pending_review` enabled. This cancels the current review before uploading the selected revision and restarts review. Automatic pushes never cancel a review.
