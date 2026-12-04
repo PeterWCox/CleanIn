@@ -5,7 +5,7 @@ Last updated: 2026-12-04
 ## Store listing
 
 - Name: CleanIn - Hide promoted/suggested posts, ads and feed photos/videos
-- Short description: Hide suggested, promoted, and promoted-by posts on your LinkedIn feed.
+- Short description: Hide promoted and suggested LinkedIn posts, feed photos and videos, ads and sidebar clutter.
 - Version: 2.0.0 (Manifest V3)
 - Item ID: `nhnfpheccmajiphgfdehelakpblamgjp`
 - Category: Social Networking
@@ -13,26 +13,28 @@ Last updated: 2026-12-04
 
 ### Detailed description
 
-CleanIn lets you hide or fade suggested and promoted posts on LinkedIn, control photos and videos, and clear distracting sidebar content.
+CleanIn is a free Chrome extension designed to make your LinkedIn feed easier to read and less distracting.
 
-Choose what stays in view
-• Suggested posts
-• Promoted and Promoted By posts
-• Milestone artwork, including education updates and new positions
-• Photos in posts and comments
-• Videos in posts and comments
-• Link preview cards, independently from photos and inline text links
-• Sidebar News, Puzzles and ads
+Features
 
-Set each filter to Show, Fade or Hide. Keep content as it is, dim it so it draws less attention, or remove it from view. Hidden photos and videos have a reveal button so you can open them when you choose.
+• Hide sidebar ads, News and Puzzles.
+• Hide Promoted and Promoted By posts.
+• Hide suggested posts.
 
-Easy to adjust
-Open CleanIn from the Chrome toolbar and choose your preferences in the Feed and Sidebar tabs. Your settings are saved and sync through Chrome. You can also export a settings backup and restore it later.
+Other useful features
 
-Privacy
-CleanIn does not collect browsing data or send LinkedIn page content to a server. It only requests site access for the LinkedIn homepage and feed, where it applies your chosen filters.
+✓ Hide feed photos and videos, then reveal them when you want to.
+✓ Hide photos and videos in comments.
+✓ Hide link preview cards while keeping post text and inline links.
+✓ Hide milestone artwork.
+
+CleanIn will always be free. It does not collect browsing data or send LinkedIn page content to a server.
+
+Reviews are really appreciated if the extension makes your LinkedIn feed more useful. Suggestions and bug reports are welcome too.
 
 CleanIn works with the English LinkedIn interface.
+
+This independent extension is not affiliated with or endorsed by LinkedIn.
 
 ## Single purpose
 

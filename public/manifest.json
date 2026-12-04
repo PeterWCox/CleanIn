@@ -3,7 +3,7 @@
   "name": "CleanIn - Hide promoted/suggested posts, ads and feed photos/videos",
   "short_name": "CleanIn",
   "version": "2.0.1",
-  "description": "Hide suggested, promoted, and promoted-by posts on your LinkedIn feed.",
+  "description": "Hide promoted and suggested LinkedIn posts, feed photos and videos, ads and sidebar clutter.",
   "permissions": [
     "scripting",
     "storage"
