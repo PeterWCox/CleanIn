@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import { homedir } from "node:os";
+import manifest from "./public/manifest.json";
 import { extensionVersion } from "./extension.config";
 
 const production = process.env.CLEANIN_PRODUCTION === "1";
@@ -10,6 +11,26 @@ export default defineConfig({
   publicDir: "../public",
   plugins: [
     react(),
+    {
+      name: "development-branding",
+      generateBundle() {
+        if (production) return;
+        const icons = Object.fromEntries(
+          Object.entries(manifest.icons).map(([size, path]) => [
+            size, path.replace("icons/", "icons/beta/"),
+          ]),
+        );
+        this.emitFile({
+          type: "asset",
+          fileName: "manifest.json",
+          source: JSON.stringify({
+            ...manifest,
+            icons,
+            action: { ...manifest.action, default_icon: icons },
+          }, null, 2) + "\n",
+        });
+      },
+    },
     {
       name: "watch-extension-manifest",
       apply: "build",

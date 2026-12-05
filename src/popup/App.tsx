@@ -118,7 +118,7 @@ export function App({ store, version, beta, initialTab = "feed" }: AppProps) {
         logo: (
           <img
             className="brand-asset"
-            src="/icons/icon128.png"
+            src={localBuild ? "/icons/beta/icon128.png" : "/icons/icon128.png"}
             alt=""
             aria-hidden="true"
           />
