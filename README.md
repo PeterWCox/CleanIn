@@ -8,15 +8,13 @@ CleanIn is a simple Chrome extension that hides unwanted feed content masqueradi
 
 Choose Show, Fade or Hide for each filter. You can also control photo and video attachments, and back up or restore your preferences. Existing preferences carry over when updating.
 
-![CleanIn demo](screenshots/cleanin-demo.png)
-
 The source code is available if you'd prefer to build it yourself: [https://github.com/PeterWCox/CleanIn](https://github.com/PeterWCox/CleanIn). I'm open to adding additional functionality—feel free to e-mail me.
 
 ## Docs & store releases
 
 - Chrome Web Store listing copy, permission justifications and version history: [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md).
-- The [GitHub Actions build](https://github.com/PeterWCox/CleanIn/actions/workflows/build-extension.yml) runs on pushes to `codex/dev` and `main`, or when started manually.
-- Make and test changes on `codex/dev`, then merge into `main` for release. Keep the version in `public/manifest.json` and `package.json` in sync. The workflow checks both versions before packaging.
+- The [GitHub Actions build](https://github.com/PeterWCox/CleanIn/actions/workflows/build-extension.yml) runs only when manually dispatched on `main`, by Peter or when he explicitly asks the assistant to run it.
+- Make, test, commit and push changes directly on `main`, the only branch. Pushes never deploy or publish. The separate Chrome Web Store release workflow requires an explicit manual dispatch; release builds automatically synchronize the manifest and package versions.
 - Download `cleanin-chrome-store-v*.zip` from the successful `main` run and upload it through the Chrome Web Store Developer Dashboard.
 
 ## Developer instructions
