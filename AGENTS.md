@@ -1,6 +1,8 @@
 # CleanIn
 
 - This folder is a standalone Chrome extension. Keep changes scoped to the extension and follow its existing build and release setup.
+- Keep only `main` locally and remotely; develop, commit and push directly on `main`.
+- Build and Chrome Store workflows run only through manual dispatch, on `main`. Run them only when Peter triggers them or explicitly asks the assistant to run/deploy. Commits and pushes never upload or submit a store release. Manual releases retain automatic patch versions; see `docs/chrome-store-release.md`.
 - pnpm is the sole dependency and workspace package manager. Honor the repository's `packageManager` version; install workspace dependencies from the repository root (this standalone repository's root).
 - Use `pnpm install`, `pnpm add`/`pnpm remove`, `pnpm exec`/`pnpm dlx`, and `pnpm run` for package operations and scripts. Use frozen-lockfile installs for verification and CI.
 - Commit `pnpm-lock.yaml` only. Do not create or commit npm, Yarn, or Bun lockfiles, configure a per-project store, or disable supply-chain controls.

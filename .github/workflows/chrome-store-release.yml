@@ -1,11 +1,6 @@
 name: Chrome Web Store release
 
 on:
-  workflow_call:
-    inputs:
-      mode:
-        type: string
-        required: true
   workflow_dispatch:
     inputs:
       mode:
@@ -14,6 +9,10 @@ on:
         default: status
         options: [status, upload, publish]
         required: true
+      replace_pending_review:
+        description: 'Cancel the pending review before publishing this selected revision'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,14 +24,16 @@ concurrency:
 
 jobs:
   release:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      CWS_MODE: ${{ inputs.mode }}
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && github.ref || 'refs/heads/codex/dev' }}
 
       - name: Install Node.js 24
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
@@ -48,18 +49,24 @@ jobs:
           bun-version: 1.4.4
 
       - name: Install pnpm dependencies
-        if: inputs.mode != 'status'
+        if: env.CWS_MODE != 'status'
         run: pnpm install --frozen-lockfile
 
+      - name: Set automatic release version
+        if: env.CWS_MODE != 'status'
+        env:
+          RELEASE_RUN_NUMBER: ${{ github.run_number }}
+        run: node scripts/release-version.mjs
+
       - name: Build Chrome extension
-        if: inputs.mode != 'status'
+        if: env.CWS_MODE != 'status'
         run: pnpm run build
         env:
           CLEANIN_PRODUCTION: '1'
           CLEANIN_OUT_DIR: dist
 
       - name: Validate extension files
-        if: inputs.mode != 'status'
+        if: env.CWS_MODE != 'status'
         run: |
           test -f dist/manifest.json
           version="$(node -p "require('./dist/manifest.json').version")"
@@ -69,7 +76,7 @@ jobs:
           git diff --check
 
       - name: Create Chrome Web Store ZIP
-        if: inputs.mode != 'status'
+        if: env.CWS_MODE != 'status'
         run: |
           version="$(node -p "require('./dist/manifest.json').version")"
           mkdir -p "$GITHUB_WORKSPACE/artifacts"
@@ -103,12 +110,21 @@ jobs:
           create_credentials_file: false
           export_environment_variables: false
 
+      - name: Replace pending review when explicitly requested
+        if: inputs.replace_pending_review && env.CWS_MODE == 'publish'
+        env:
+          CWS_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+        run: |
+          curl --fail-with-body --silent --show-error -X POST \
+            -H "Authorization: Bearer $CWS_ACCESS_TOKEN" \
+            "https://chromewebstore.googleapis.com/v2/publishers/$CWS_PUBLISHER_ID/items/nhnfpheccmajiphgfdehelakpblamgjp:cancelSubmission"
+
       - name: Run Chrome Web Store operation
         env:
           CWS_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
           CWS_EXTENSION_ID: nhnfpheccmajiphgfdehelakpblamgjp
-          CWS_MODE: ${{ inputs.mode }}
         run: |
           if [ "$CWS_MODE" != status ]; then
             packages=(artifacts/*.zip)

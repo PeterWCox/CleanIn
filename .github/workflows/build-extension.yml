@@ -1,10 +1,6 @@
 name: Build Chrome extension
 
 on:
-  push:
-    branches:
-      - main
-      - codex/dev
   workflow_dispatch:
 
 permissions:
@@ -12,6 +8,7 @@ permissions:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     name: Build Chrome Web Store ZIP
     runs-on: ubuntu-latest
     timeout-minutes: 15

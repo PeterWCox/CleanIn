@@ -1,13 +1,14 @@
 # Chrome Web Store releases
 
-Run **Actions → Chrome Web Store release → Run workflow** on the branch to release.
-CleanIn releases build `codex/dev` by default, including when launched from the default `main` branch. A manual run on another non-main branch builds that selected branch with frozen dependencies. The `main` workflow delegates to the release workflow on `codex/dev` because the application branches have diverged. Existing build-only automation stays unchanged.
+Keep `main` as the only local and remote branch. Build and release workflows run only when manually dispatched; commits and pushes never start a build, upload, or review submission. Peter may run them himself or explicitly ask the assistant to run them.
+
+Run **Actions → Chrome Web Store release → Run workflow** on **main**. The workflow builds the selected main commit with frozen dependencies and generates an increasing patch version automatically.
 
 - `status` (default): read current store status and verify authentication; no build or upload.
 - `upload`: build and save a new draft ZIP; do not submit for review.
 - `publish`: build, upload, then submit for review with automatic publication after approval.
 
-Increase the production manifest version before uploading. ZIP uploads do not update listing text, screenshots, privacy disclosures or visibility. Complete those in the dashboard first. A successful submission is not proof of approval or publication; run `status` or check the dashboard later. Upload processing is polled for up to five minutes and any failure prevents submission. Runs are serialized per repository.
+Release builds assign the version automatically before uploading. ZIP uploads do not update listing text, screenshots, privacy disclosures or visibility. Complete those in the dashboard first. A successful submission is not proof of approval or publication; run `status` or check the dashboard later. Upload processing is polled for up to five minutes and any failure prevents submission. Runs are serialized per repository.
 
 ## One-time account setup
 
@@ -41,10 +42,22 @@ Authentication uses GitHub OIDC / Google Workload Identity Federation through a 
 
 The workflow pins this repository's item ID to `nhnfpheccmajiphgfdehelakpblamgjp`. If the extensions have different publishers, configure separate service accounts/providers and variables.
 
-After propagation, run `status` first. Then run `upload` when ready for a draft, or explicitly choose `publish` for review and publication. Ordinary pushes never upload or submit.
+After propagation, run `status` first. For a manual release, run `upload` for a draft or `publish` for review and publication. Pushes never upload or submit; choose `publish` explicitly when a release is requested.
 
 ## References
 
 - [Chrome API setup and upload semantics](https://developer.chrome.com/docs/webstore/using-api)
 - [Chrome service account linkage](https://developer.chrome.com/docs/webstore/service-accounts)
 - [Google GitHub auth and federation setup](https://github.com/google-github-actions/auth#setup)
+
+### Automatic versions
+
+Only an explicit manual dispatch runs the publishing workflow. Release builds add the workflow run number to the checked-in patch version, so no manual version bump is needed. Retries of the same run reuse its version. Source files are updated only in the CI checkout; no bot commit is created. Keep the checked-in version baseline stable between releases. Status checks do not change versions.
+
+## Publisher correction — 4 December 2026
+
+CleanIn now belongs to publisher `d2e5a3e3-751f-40c7-b1e1-4872e8578316`, shared with TLDA. Updated the CleanIn repository variable after the initial release received a 403 for the previous publisher. A read-only Chrome Store status check confirmed access to CleanIn under the current publisher: https://github.com/PeterWCox/CleanIn/actions/runs/47170263182. The original setup values above are historical.
+
+### Replacing a pending review
+
+The store blocks new uploads while review is pending. When intentionally replacing that submission, manually run `publish` on `main` with `replace_pending_review` enabled. This cancels the current review before uploading the selected revision and restarts review. Automatic pushes never cancel a review.
