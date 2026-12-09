@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@petercoxhatesbridges/extension-ui':
-        specifier: file:vendor/petercoxhatesbridges-extension-ui-0.2.16.tgz
-        version: file:vendor/petercoxhatesbridges-extension-ui-0.2.16.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:vendor/petercoxhatesbridges-extension-ui-0.2.18.tgz
+        version: file:vendor/petercoxhatesbridges-extension-ui-0.2.18.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.31.0
         version: 1.62.0(@types/react@19.3.0)(react@19.3.1)
@@ -179,6 +179,9 @@ importers:
         specifier: ^19.2.8
         version: 19.3.1(react@19.3.1)
     devDependencies:
+      '@petercoxhatesbridges/extension-tooling':
+        specifier: file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz
+        version: file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz
       '@storybook/addon-docs':
         specifier: ^11.0.0
         version: 11.0.0(@types/react@19.3.0)(storybook@11.0.0(@types/react@19.3.0)(prettier@3.9.10)(react@19.3.1))
@@ -767,9 +770,13 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.16.tgz':
-    resolution: {integrity: sha512-bRZjb9L/5gWlRJj6wJMdm++J7+PeoedGDPziKZpV6Mt0a9yte4pNeZ+Bh1fAcdN6BmD8eGzUivZfp2x4+Gzhgg==, tarball: file:vendor/petercoxhatesbridges-extension-ui-0.2.16.tgz}
-    version: 0.2.16
+  '@petercoxhatesbridges/extension-tooling@file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz':
+    resolution: {integrity: sha512-YzS+Gh380UFXGcEarELYwyTDloatBc7ZYgERrXMwcG/3A25KwSENIzXSpQuAmhrdOPwycT5egvjSUacxyxnqKQ==, tarball: file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz}
+    version: 0.1.0
+
+  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.18.tgz':
+    resolution: {integrity: sha512-deGdunMxTDHl8jxpEwqEf/l3s3p68dEa3qohaEfgXIOECFUsI2ZDo1QdfdsGVAE1lJFbOYE3HgQ0v0FS+DWO1w==, tarball: file:vendor/petercoxhatesbridges-extension-ui-0.2.18.tgz}
+    version: 0.2.18
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -1466,6 +1473,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   happy-dom@20.14.6:
     resolution: {integrity: sha512-5DDsf4QmEIlRL6NkCv/fxSjYHHkZceL/IaYQdJc2h3G7DRTEai++VTjbfL0LB9geW2VrA3+vrjF3Efx+OTtX0Q==}
@@ -2217,7 +2225,9 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.21.2':
     optional: true
 
-  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.16.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@petercoxhatesbridges/extension-tooling@file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz': {}
+
+  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.18.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@radix-ui/react-tabs': 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1

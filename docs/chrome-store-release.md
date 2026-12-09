@@ -8,6 +8,8 @@ Run **Actions → Chrome Web Store release → Run workflow** on **main**. The w
 - `upload`: build and save a new draft ZIP; do not submit for review.
 - `publish`: build, upload, then submit for review with automatic publication after approval.
 
+The workflow installs the vendored shared extension tooling and uses it to validate the built extension, create the ZIP, and call the store API. Run `node scripts/package-extension.mjs --zip` from the repository root after a production build to package `dist` locally.
+
 Release builds assign the version automatically before uploading. ZIP uploads do not update listing text, screenshots, privacy disclosures or visibility. Complete those in the dashboard first. A successful submission is not proof of approval or publication; run `status` or check the dashboard later. Upload processing is polled for up to five minutes and any failure prevents submission. Runs are serialized per repository.
 
 ## One-time account setup

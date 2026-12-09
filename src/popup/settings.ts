@@ -1,3 +1,11 @@
+import {
+  SettingsController as SharedSettingsController,
+  type FilterAction,
+  type SettingsStore as SharedSettingsStore,
+} from "@petercoxhatesbridges/extension-ui";
+
+export type { FilterAction };
+
 const filterDefaults = {
   hideSuggested: true,
   hideNewPositionPosts: false, // Retired; retained for legacy backup compatibility.
@@ -12,7 +20,6 @@ const filterDefaults = {
   hideSidebarAds: true,
 };
 export type FilterKey = keyof typeof filterDefaults;
-export type FilterAction = "show" | "fade" | "hide";
 type FilterActions = Partial<Record<FilterKey, FilterAction>>;
 
 export const defaultSettings = {
@@ -75,11 +82,7 @@ export function actionPatch(
   }
   return patch;
 }
-export interface SettingsStore {
-  read(): Promise<Settings>;
-  save(settings: Settings): Promise<void>;
-  subscribe(listener: () => void): () => void;
-}
+export type SettingsStore = SharedSettingsStore<Settings>;
 export function createSettingsStore(): SettingsStore {
   if (
     typeof chrome !== "undefined" &&
@@ -142,76 +145,14 @@ export function createSettingsStore(): SettingsStore {
     },
   };
 }
-export type PreferencesSnapshot = {
-  settings: Settings;
-  loading: boolean;
-  ready: boolean;
-  status: string;
-  loadError: boolean;
-  saveError: boolean;
-};
-export class SettingsController {
-  private snapshot: PreferencesSnapshot = {
-    settings: { ...defaultSettings },
-    loading: true,
-    ready: false,
-    status: "",
-    loadError: false,
-    saveError: false,
-  };
-  private listeners = new Set<() => void>();
-  private queue: Promise<void> = Promise.resolve();
-  private pending = 0;
-  private revision = 0;
-  private loadRevision = 0;
-  constructor(private store: SettingsStore) {}
-  getSnapshot = () => this.snapshot;
-  subscribe = (listener: () => void) => {
-    this.listeners.add(listener);
-    return () => {
-      this.listeners.delete(listener);
-    };
-  };
-  private set(patch: Partial<PreferencesSnapshot>) {
-    this.snapshot = { ...this.snapshot, ...patch };
-    this.listeners.forEach((listener) => listener());
+export class SettingsController extends SharedSettingsController<Settings> {
+  constructor(private readonly settingsStore: SettingsStore) {
+    super(defaultSettings, settingsStore);
   }
-  start = () => {
-    void this.load();
-    const unsubscribe = this.store.subscribe(() => {
-      if (!this.pending) void this.load(false);
-    });
-    return () => {
-      ++this.loadRevision;
-      unsubscribe();
-    };
-  };
-  load = async (initial = true) => {
-    const revision = ++this.loadRevision;
-    if (initial) this.set({ loading: true, loadError: false, status: "" });
-    try {
-      const settings = await this.store.read();
-      if (revision === this.loadRevision && !this.pending)
-        this.set({ settings, loading: false, ready: true, loadError: false });
-    } catch {
-      if (revision === this.loadRevision)
-        this.set({
-          loading: false,
-          loadError: true,
-          status: "Preferences could not be loaded.",
-        });
-    }
-  };
-  flush = async (allowFailedSave = false) => {
-    await this.queue;
-    if (!this.snapshot.ready || this.snapshot.loadError)
-      throw new Error("Preferences are not available.");
-    if (this.snapshot.saveError && !allowFailedSave)
-      throw new Error("Preferences could not be saved.");
-  };
+
   exportData = async (): Promise<Record<string, unknown>> => {
     await this.flush();
-    return { ...(await this.store.read()) };
+    return { ...(await this.settingsStore.read()) };
   };
   importData = async (data: Record<string, unknown>) => {
     const entries = Object.entries(data);
@@ -235,7 +176,7 @@ export class SettingsController {
     )
       throw new Error("Backup contains invalid or unsupported settings.");
     await this.flush(true);
-    const current = await this.store.read();
+    const current = await this.settingsStore.read();
     const filterActions = { ...current.filterActions };
     // Legacy backups replace the settings they include, including their action overrides.
     for (const key of filterKeys) {
@@ -243,32 +184,5 @@ export class SettingsController {
     }
     await this.update(readSettings({ ...current, filterActions, ...data }));
     await this.flush();
-  };
-  update = (patch: Partial<Settings>) => {
-    if (!this.snapshot.ready) return Promise.resolve();
-    ++this.loadRevision;
-    const revision = ++this.revision;
-    const settings = { ...this.snapshot.settings, ...patch };
-    this.pending++;
-    this.set({ settings, status: "Saving…", saveError: false });
-    const task = this.queue.then(() => this.store.save(settings));
-    this.queue = task.catch(() => {});
-    return task
-      .then(
-        () => {
-          if (revision === this.revision)
-            this.set({ status: "Saved", saveError: false });
-        },
-        () => {
-          if (revision === this.revision)
-            this.set({
-              status: "Could not save preferences. Please try again.",
-              saveError: true,
-            });
-        },
-      )
-      .finally(() => {
-        this.pending--;
-      });
   };
 }

@@ -49,7 +49,6 @@ jobs:
           bun-version: 1.4.4
 
       - name: Install pnpm dependencies
-        if: env.CWS_MODE != 'status'
         run: pnpm install --frozen-lockfile
 
       - name: Set automatic release version
@@ -65,23 +64,11 @@ jobs:
           CLEANIN_PRODUCTION: '1'
           CLEANIN_OUT_DIR: dist
 
-      - name: Validate extension files
+      - name: Validate extension files and create Chrome Web Store ZIP
         if: env.CWS_MODE != 'status'
         run: |
-          test -f dist/manifest.json
-          version="$(node -p "require('./dist/manifest.json').version")"
-          test "$version" = "$(node -p "require('./public/manifest.json').version")"
-          test "$version" = "$(node -p "require('./package.json').version")"
-          find dist -type f -name '*.js' -print0 | xargs -0 -n1 node --check
           git diff --check
-
-      - name: Create Chrome Web Store ZIP
-        if: env.CWS_MODE != 'status'
-        run: |
-          version="$(node -p "require('./dist/manifest.json').version")"
-          mkdir -p "$GITHUB_WORKSPACE/artifacts"
-          cd dist
-          zip -r "$GITHUB_WORKSPACE/artifacts/cleanin-chrome-store-v${version}.zip" . -x "*.DS_Store" "__MACOSX/*" "*.map"
+          node scripts/package-extension.mjs --zip
 
       - name: Test Chrome Web Store client
         run: node --test scripts/chrome-store.test.mjs
