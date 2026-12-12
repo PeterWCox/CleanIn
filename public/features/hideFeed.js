@@ -37,7 +37,10 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   const DOCUMENT_SLIDE = 'img:is([src*="/feedshare-document-images"], [src*="/ads-document-images"], [srcset*="/feedshare-document-images"], [srcset*="/ads-document-images"])';
   const DOCUMENT_PREVIEW = 'div:has(> div > button[aria-label="Full screen" i])';
   const EVENT_COVER = 'img:is([src*="/video-liveannouncement-"], [srcset*="/video-liveannouncement-"])';
-  const LINK_PREVIEW = ':is(.update-components-article, .feed-shared-article, a[href*="/safety/go/"]:has(> div > figure):has(p))';
+  const ARTICLE_LINK = 'a[href*="/pulse/"]';
+  // LinkedIn renders the cover and summary of a native article as sibling links.
+  const ARTICLE_CARD = `div:has(> ${ARTICLE_LINK}:first-child > figure > img):has(> ${ARTICLE_LINK}:nth-child(2):last-child p)`;
+  const LINK_PREVIEW = `:is(.update-components-article, .feed-shared-article, a[href*="/safety/go/"]:has(> div > figure):has(p), ${ARTICLE_CARD})`;
   const MEDIA = `${PHOTO}, ${VIDEO}, ${PHOTO_TILE}, ${PLAY_VIDEO}, ${MORE_PHOTOS_LABEL}, ${DOCUMENT_SLIDE}, ${EVENT_COVER}, ${CELEBRATION_IMAGE}, ${LINK_PREVIEW}`;
   const MARKER = 'data-cleanin-media-marker';
   const HIDDEN_MEDIA = 'data-cleanin-hidden-media';
@@ -118,6 +121,8 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
     if (record.type === 'attributes') {
       return record.target.matches(`img, a, [role="region"], button, ${MORE_PHOTOS_LABEL}`) && !record.target.hasAttribute(MARKER);
     }
+    if (linkAction !== 'show' && record.target instanceof Element &&
+        (record.target.closest(ARTICLE_LINK) || record.target.querySelector(`:scope > ${ARTICLE_LINK}`))) return true;
     if ([...record.removedNodes].some((node) => node instanceof Element && node.hasAttribute(MARKER))) return true;
     return [...record.addedNodes, ...record.removedNodes].some((node) =>
       node instanceof Element && (node.matches(MEDIA) || node.querySelector(MEDIA))

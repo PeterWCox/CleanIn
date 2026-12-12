@@ -281,3 +281,29 @@ it("controls link previews independently while preserving inline links and post 
     expect(preview.hasAttribute("data-cleanin-faded-media")).toBe(false);
   } finally { hideFeed.clearMediaFilters(); }
 });
+
+it("filters a LinkedIn newsletter cover and summary as one link preview", () => {
+  document.body.innerHTML = `<main><article>
+    <p>Post text <a id="inline" href="/pulse/article/">Read more</a></p>
+    <div id="newsletter">
+      <a href="/pulse/article/"><figure><img src="/feedshare-shrink/cover.jpg"></figure></a>
+      <a href="/pulse/article/"><div><p>Newsletter name</p><p>Article title</p></div></a>
+    </div>
+  </article></main>`;
+  const { hideFeed } = loadFilters();
+  const newsletter = element("newsletter");
+  try {
+    hideFeed.apply(readSettings({ filterActions: { hidePhotos: "hide" } }));
+    expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(0);
+
+    hideFeed.apply(readSettings({ filterActions: { hideLinks: "hide", hidePhotos: "hide" } }));
+    expect(newsletter.hasAttribute("data-cleanin-hidden-media")).toBe(true);
+    expect(element("inline").closest("[data-cleanin-hidden-media]")).toBeNull();
+    expect(document.querySelectorAll("[data-cleanin-media-marker]")).toHaveLength(1);
+    (newsletter.previousElementSibling as HTMLElement).click();
+    expect(newsletter.hasAttribute("data-cleanin-hidden-media")).toBe(false);
+
+    hideFeed.apply(readSettings({ filterActions: { hideLinks: "fade" } }));
+    expect(newsletter.hasAttribute("data-cleanin-faded-media")).toBe(true);
+  } finally { hideFeed.clearMediaFilters(); }
+});

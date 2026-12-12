@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — CleanIn
 
-Last updated: 2026-12-04
+Last updated: 2026-12-12
 
 ## Store listing
 
@@ -21,7 +21,7 @@ Choose what stays in view
 • Milestone artwork, including education updates and new positions
 • Photos in posts and comments
 • Videos in posts and comments
-• Link preview cards, independently from photos and inline text links
+• Link preview cards, including LinkedIn newsletters, independently from photos and inline text links
 • Sidebar News, Puzzles and ads
 
 Set each filter to Show, Fade or Hide. Keep content as it is, dim it so it draws less attention, or remove it from view. Hidden photos and videos have a reveal button so you can open them when you choose.
@@ -116,3 +116,7 @@ Patch version bump for the latest committed extension build. Chrome Web Store AP
 ## Production releases — 4 December 2026
 
 Pushes to `main` build and submit the exact commit for Chrome Web Store review, with automatic publication after approval. Release versions are generated in CI; development branch pushes remain build-only. This release includes Links Show/Fade/Hide controls and shorter reveal labels.
+
+## Development fix — 12 December 2026
+
+- The Links setting now covers LinkedIn newsletter cards, including both the cover and article summary.
