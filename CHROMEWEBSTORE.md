@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — CleanIn
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 ## Store listing
 
@@ -56,7 +56,7 @@ The existing dashboard has no data-collection categories selected and all three 
 
 ## Graphics and assets
 
-The manifest references existing icons at 16, 32, 48, 64 and 128 pixels. The existing store icon is retained.
+The manifest references icons at 16, 32, 48, 64 and 128 pixels. Use `public/icons/icon128.png` for the store listing icon.
 
 Generated promotional previews matching TLDA’s simple white layout, bold feature text and free badge:
 
@@ -120,3 +120,7 @@ Pushes to `main` build and submit the exact commit for Chrome Web Store review, 
 ## Development fix — 12 December 2026
 
 - The Links setting now covers LinkedIn newsletter cards, including both the cover and article summary.
+
+## Icon correction — 13 December 2026
+
+Removed the black matte around the rounded corners of the blue production and purple development icons. The corrected 128 × 128 production PNG is ready for the listing. The public listing icon has not been updated.
