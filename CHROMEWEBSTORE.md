@@ -124,3 +124,9 @@ Pushes to `main` build and submit the exact commit for Chrome Web Store review, 
 ## Icon correction — 13 December 2026
 
 Removed the black matte around the rounded corners of the blue production and purple development icons. The corrected 128 × 128 production PNG is ready for the listing. The public listing icon has not been updated.
+
+### Popup typography release 2.0.25 — 13 December 2026
+
+The package uses the shared Space Grotesk popup title and tab heading styles. The previously pending submission was replaced with version 2.0.25. The Chrome Web Store API returned `PENDING_REVIEW`.
+
+Release run: https://github.com/PeterWCox/CleanIn/actions/runs/49004767838
