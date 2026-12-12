@@ -20,8 +20,6 @@
   --extension-ui-nav-surface: #e9f3ff;
   --extension-ui-font: "CleanIn UI", system-ui, sans-serif;
   --extension-ui-heading-font: "CleanIn UI", system-ui, sans-serif;
-  --extension-ui-wordmark-font: "CleanIn Logo", Georgia, serif;
-  --extension-ui-wordmark-tracking: -0.02em;
 }
 .cleanin-setting {
   padding: 12px 0;

@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@petercoxhatesbridges/extension-ui':
-        specifier: file:vendor/petercoxhatesbridges-extension-ui-0.2.19.tgz
-        version: file:vendor/petercoxhatesbridges-extension-ui-0.2.19.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:vendor/petercoxhatesbridges-extension-ui-0.2.20.tgz
+        version: file:vendor/petercoxhatesbridges-extension-ui-0.2.20.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.31.0
         version: 1.62.0(@types/react@19.3.0)(react@19.3.1)
@@ -497,6 +497,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/space-grotesk@5.3.0':
+    resolution: {integrity: sha512-2IxmvfB08i9vnGB3Ym/AXvhRE+8XOjWMXIyDum03c+tPwH0FUoMNQfGpU8NXPxjbws0Vvss3AH0Zqt4oJBBAdw==}
+
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0':
     resolution: {integrity: sha512-qvsTEwEFefhdirGOPnu9Wp6ChfIwy2dBCRuETU3uE+4cC+PFoxMSiiEhxk4lOluA34eARHA0OxqsEUYDqRMgeQ==}
     peerDependencies:
@@ -774,9 +777,9 @@ packages:
     resolution: {integrity: sha512-YzS+Gh380UFXGcEarELYwyTDloatBc7ZYgERrXMwcG/3A25KwSENIzXSpQuAmhrdOPwycT5egvjSUacxyxnqKQ==, tarball: file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz}
     version: 0.1.0
 
-  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.19.tgz':
-    resolution: {integrity: sha512-Jm1LPb6gzC3P+gssSM33tL3zO+6npiZjOu0REDfq477pXajbXjQ8+cY92qrSVdAApcLz2KB4KVZvDL5wZsGoHQ==, tarball: file:vendor/petercoxhatesbridges-extension-ui-0.2.19.tgz}
-    version: 0.2.19
+  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.20.tgz':
+    resolution: {integrity: sha512-N2+AD6qwLsq+br1UtyEvAEszWf60itWtdlNn1P0wc+gnCyjzD7BzJc074tg8IaZxt7CBkX0KuSuCrx1ClsDsWA==, tarball: file:vendor/petercoxhatesbridges-extension-ui-0.2.20.tgz}
+    version: 0.2.20
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -2061,6 +2064,8 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@fontsource-variable/space-grotesk@5.3.0': {}
+
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(typescript@5.9.3)(vite@7.3.7(@types/node@26.6.5))':
     dependencies:
       glob: 13.0.6
@@ -2227,8 +2232,9 @@ snapshots:
 
   '@petercoxhatesbridges/extension-tooling@file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz': {}
 
-  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.19.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.20.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
+      '@fontsource-variable/space-grotesk': 5.3.0
       '@radix-ui/react-tabs': 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
