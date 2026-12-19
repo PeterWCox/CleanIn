@@ -1,7 +1,7 @@
+import { developmentOutputDirectory } from "@petercoxhatesbridges/extension-tooling/paths";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
-import { homedir } from "node:os";
 import manifest from "./public/manifest.json";
 import { extensionVersion } from "./extension.config";
 
@@ -46,7 +46,7 @@ export default defineConfig({
   build: {
     outDir: production
       ? resolve(process.env.CLEANIN_OUT_DIR ?? "dist")
-      : resolve(homedir(), "Downloads/extensions/cleanin-dev"),
+      : developmentOutputDirectory("CleanIn"),
     emptyOutDir: true,
     rollupOptions: {
       input: resolve("src/popup/popup.html"),

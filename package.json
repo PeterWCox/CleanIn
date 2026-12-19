@@ -20,7 +20,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@petercoxhatesbridges/extension-tooling": "file:vendor/petercoxhatesbridges-extension-tooling-0.1.0.tgz",
+    "@petercoxhatesbridges/extension-tooling": "file:vendor/petercoxhatesbridges-extension-tooling-0.1.1.tgz",
     "@storybook/addon-docs": "^11.0.0",
     "@storybook/addon-mcp": "^11.0.0",
     "@storybook/addon-vitest": "^11.0.0",
