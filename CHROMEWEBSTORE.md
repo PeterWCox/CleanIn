@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — CleanIn
 
-Last updated: 2026-12-13
+Last updated: 2026-12-20
 
 ## Store listing
 
@@ -130,3 +130,7 @@ Removed the black matte around the rounded corners of the blue production and pu
 The package uses the shared Space Grotesk popup title and tab heading styles. The previously pending submission was replaced with version 2.0.25. The Chrome Web Store API returned `PENDING_REVIEW`.
 
 Release run: https://github.com/PeterWCox/CleanIn/actions/runs/49004767838
+
+## Brush icon refresh — 20 December 2026
+
+The production icon now combines the LinkedIn mark with a navy-handled, orange-bristled brush matching CleanYoutube. The purple development variant uses the same composition. The five manifest icon sizes and `logo.png` use the new artwork. Refresh the store icon, promo tiles and screenshots before the next release.
