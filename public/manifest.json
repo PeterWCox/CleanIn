@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "CleanLinkedIn - Promoted/Suggested posts, Ads & Feed Photos + Videos",
+  "name": "CleanLinkedIn - Hide LinkedIn promoted/suggested posts, ads & photos/videos",
   "short_name": "CleanLinkedIn",
   "version": "2.0.12",
   "description": "Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.",
