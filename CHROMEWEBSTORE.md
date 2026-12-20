@@ -13,26 +13,26 @@ Last updated: 2026-12-20
 
 ### Detailed description
 
-CleanLinkedIn lets you hide or fade suggested and promoted posts on LinkedIn, control photos and videos, and clear distracting sidebar content.
+CleanLinkedIn is a free Chrome extension designed to make your LinkedIn feed easier to read and less distracting.
 
-Choose what stays in view
-• Suggested posts
-• Promoted and Promoted By posts
-• Milestone artwork, including education updates and new positions
-• Photos in posts and comments
-• Videos in posts and comments
-• Link preview cards, including LinkedIn newsletters, independently from photos and inline text links
-• Sidebar News, Puzzles and ads
+Features
 
-Set each filter to Show, Fade or Hide. Keep content as it is, dim it so it draws less attention, or remove it from view. Hidden photos and videos have a reveal button so you can open them when you choose.
+• Hide sidebar ads, News and Puzzles.
+• Hide Promoted and Promoted By posts.
+• Hide suggested posts.
 
-Easy to adjust
-Open CleanLinkedIn from the Chrome toolbar and choose your preferences in the Feed and Sidebar tabs. Your settings are saved and sync through Chrome. You can also export a settings backup and restore it later.
+Other useful features
 
-Privacy
-CleanLinkedIn does not collect browsing data or send LinkedIn page content to a server. It only requests site access for the LinkedIn homepage and feed, where it applies your chosen filters.
+✓ Hide feed photos and videos, then reveal them when you want to.
+✓ Hide photos and videos in comments.
+✓ Hide link preview cards while keeping post text and inline links.
+✓ Hide milestone artwork.
 
-CleanLinkedIn works with the English LinkedIn interface.
+CleanLinkedIn will always be free. It does not collect browsing data or send LinkedIn page content to a server.
+
+Reviews are really appreciated if the extension makes your LinkedIn feed more useful. Suggestions and bug reports are welcome too.
+
+CleanLinkedIn works with the English LinkedIn interface. This independent extension is not affiliated with or endorsed by LinkedIn.
 
 ## Single purpose
 
@@ -138,3 +138,7 @@ The production icon now combines the LinkedIn mark with a navy-handled, orange-b
 ## Rename — 20 December 2026
 
 Renamed the extension to CleanLinkedIn in the manifest, popup and listing. The same Chrome Web Store item and backup identity are retained.
+
+## Version 2.0.26 submitted — 20 December 2026
+
+The production brush icon and renamed listing description were saved in the publisher dashboard. Release run https://github.com/PeterWCox/CleanIn/actions/runs/50655822666 submitted source `302df0e` for review with automatic publication. The dashboard confirmed CleanLinkedIn version 2.0.26 Pending review on the existing item ID.
