@@ -2,24 +2,22 @@
 
 Last updated: 2026-12-20
 
+<!-- BEGIN:store-listing -->
 ## Store listing
 
-- Name: CleanLinkedIn - Hide LinkedIn ads (100% working), suggested posts & media
-- Short description: Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.
-- Version: 2.0.0 (Manifest V3)
-- Item ID: `nhnfpheccmajiphgfdehelakpblamgjp`
-- Category: Social Networking
-- Language: English (United Kingdom)
+**Name** CleanLinkedIn - Hide LinkedIn ads (100% working), suggested posts & media
+
+**Short description** Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.
 
 ### Detailed description
 
-CleanLinkedIn is a free Chrome extension designed to make your LinkedIn feed easier to read and less distracting.
+CleanLinkedIn is a free Chrome extension that makes your LinkedIn feed easier to use and less distracting.
 
 Features
 
-• Hide sidebar ads, News and Puzzles.
-• Hide Promoted and Promoted By posts.
-• Hide suggested posts.
+✓ Hide promoted posts.
+✓ Hide suggested posts.
+✓ Hide sidebar ads, news and puzzles.
 
 Other useful features
 
@@ -28,11 +26,21 @@ Other useful features
 ✓ Hide link preview cards while keeping post text and inline links.
 ✓ Hide milestone artwork.
 
+Your preferences are saved automatically and synced through Chrome.
+
 CleanLinkedIn will always be free. It does not collect browsing data or send LinkedIn page content to a server.
 
-Reviews are really appreciated if the extension makes your LinkedIn feed more useful. Suggestions and bug reports are welcome too.
+Reviews are appreciated if CleanLinkedIn makes your LinkedIn feed more useful for you. Suggestions and bug reports are welcome too.
 
-CleanLinkedIn works with the English LinkedIn interface. This independent extension is not affiliated with or endorsed by LinkedIn.
+CleanLinkedIn works with the English LinkedIn interface. Changes to LinkedIn’s layout can affect detection.
+
+This independent extension is not affiliated with or endorsed by LinkedIn.
+<!-- END:store-listing -->
+
+- Version: 2.0.0 (Manifest V3)
+- Item ID: `nhnfpheccmajiphgfdehelakpblamgjp`
+- Category: Social Networking
+- Language: English (United Kingdom)
 
 ## Single purpose
 

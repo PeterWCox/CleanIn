@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "store:listing": "extension-listing",
     "dev": "vite --host 127.0.0.1 --port 11016 --strictPort",
     "dev:extension": "bun run dev/watch-extension.mjs",
-    "build": "vite build",
+    "build": "pnpm run store:listing --check && vite build",
     "test": "bun test tests/background.test.cjs && vitest run --project unit",
     "typecheck": "tsc --noEmit",
     "storybook": "storybook dev --host 127.0.0.1 --port 16016 --exact-port",
@@ -20,7 +21,7 @@
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
-    "@petercoxhatesbridges/extension-tooling": "file:vendor/petercoxhatesbridges-extension-tooling-0.1.1.tgz",
+    "@petercoxhatesbridges/extension-tooling": "file:vendor/petercoxhatesbridges-extension-tooling-0.1.2.tgz",
     "@storybook/addon-docs": "^11.0.0",
     "@storybook/addon-mcp": "^11.0.0",
     "@storybook/addon-vitest": "^11.0.0",

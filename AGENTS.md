@@ -26,3 +26,8 @@ For every change to how the UI looks (you create, change, or delete a component,
 4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
 
 <!-- END:storybook-skills -->
+
+## Chrome Web Store metadata
+
+- Edit `store-listing.json` for the extension name, title, summary and feature lists. Run `pnpm run store:listing` to regenerate the manifest metadata and the marked listing section in `CHROMEWEBSTORE.md`. Do not hand-edit these generated fields or use manually composed listing copy in the Chrome Web Store dashboard. Use the generated description when uploading or updating the listing.
+- `pnpm run store:listing --check` verifies the generated output and runs before every production build. Preserve the manifest version, permissions, scripts and icon configuration as feature-owned settings.

@@ -1,0 +1,20 @@
+{
+  "manifestPath": "public/manifest.json",
+  "name": "CleanLinkedIn",
+  "platform": "LinkedIn",
+  "surface": "your LinkedIn feed",
+  "company": "LinkedIn",
+  "title": "Hide LinkedIn ads (100% working), suggested posts & media",
+  "summary": "Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.",
+  "features": [
+    "Hide promoted posts.",
+    "Hide suggested posts.",
+    "Hide sidebar ads, news and puzzles."
+  ],
+  "otherFeatures": [
+    "Hide feed photos and videos, then reveal them when you want to.",
+    "Hide photos and videos in comments.",
+    "Hide link preview cards while keeping post text and inline links.",
+    "Hide milestone artwork."
+  ]
+}
