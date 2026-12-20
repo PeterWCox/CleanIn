@@ -4,7 +4,7 @@ Last updated: 2026-12-20
 
 ## Store listing
 
-- Name: CleanLinkedIn - Hide LinkedIn promoted/suggested posts, ads & photos/videos
+- Name: CleanLinkedIn - Hide LinkedIn ads (100% working), suggested posts & media
 - Short description: Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.
 - Version: 2.0.0 (Manifest V3)
 - Item ID: `nhnfpheccmajiphgfdehelakpblamgjp`
