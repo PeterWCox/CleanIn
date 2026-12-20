@@ -16,6 +16,7 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
   };
   let observer;
   let frame;
+  let retryTimer;
   let currentSettings;
 
   function start(settings) {
@@ -32,25 +33,33 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
         if (isFeedPage()) apply(currentSettings);
       });
     });
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href', 'src'] });
+    observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href', 'src'] });
+    // LinkedIn can hydrate the rail without inserting nodes, or replace its root
+    // entirely. Recheck while the feed is visible, even without a DOM mutation.
+    retryTimer = setInterval(() => {
+      if (isFeedPage() && document.visibilityState === 'visible') apply(currentSettings);
+    }, 1000);
   }
 
   function stop() {
     observer?.disconnect();
     observer = undefined;
+    clearInterval(retryTimer);
+    retryTimer = undefined;
     if (frame !== undefined) cancelAnimationFrame(frame);
     frame = undefined;
   }
 
   function apply(settings) {
     currentSettings = settings;
-    // Widgets may be moved or replaced as the sidebar hydrates. Recalculate their
-    // boundaries with the original layout visible before applying the new filters.
-    clearExisting();
+    // Legacy rails rely on dimensions; the modern rail has semantic boundaries
+    // that remain identifiable even while their contents are hidden.
+    clearExisting(false);
     const cards = new Map();
     findWidgets(['LinkedIn News'], NEWS_CONTENT, 'news', cards);
     findWidgets(['Today’s puzzles', "Today's puzzles", 'LinkedIn Puzzle Games'], PUZZLE_CONTENT, 'puzzles', cards);
     findAds(cards);
+    clearExisting(true, cards, settings);
     cards.forEach((key, card) => applyCard(card, key, settings));
   }
 
@@ -72,6 +81,7 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
   function roots() {
     return [...document.querySelectorAll(ROOT_SELECTOR)].filter((root) => {
       const rect = root.getBoundingClientRect();
+      if (root.matches('aside[aria-label="Aside"]')) return true;
       return root.getAttribute('aria-label') !== 'Sidebar' && rect.width > 0 && rect.width <= MAX_WIDTH && !isFeedRoot(root);
     });
   }
@@ -94,13 +104,13 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
   function findAds(cards) {
     for (const root of roots()) {
       for (const frame of root.querySelectorAll('iframe')) {
-        if (isVisibleElement(frame)) cards.set(cardContainer(frame), 'ad');
+        if (root.matches('aside[aria-label="Aside"]') || isVisibleElement(frame)) cards.set(cardContainer(frame), 'ad');
       }
       for (const label of root.querySelectorAll('p, span, div')) {
         const key = filterKey(text(label));
         if (!key || [...label.children].some((child) => filterKey(text(child)) === key)) continue;
         const card = cardContainer(label);
-        if (reasonable(card) && !cards.has(card)) cards.set(card, key);
+        if ((root.matches('aside[aria-label="Aside"]') || reasonable(card)) && !cards.has(card)) cards.set(card, key);
       }
     }
   }
@@ -126,13 +136,14 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
 
   function cardContainer(element) {
     const root = element.closest(ROOT_SELECTOR);
+    const modernRail = root?.matches('aside[aria-label="Aside"]');
     let current = element;
     let best = element;
     while (current && current !== root && current !== document.body) {
-      if (reasonable(current)) best = current;
+      if (modernRail || reasonable(current)) best = current;
       if (current.matches('section, article') || parseFloat(getComputedStyle(current).borderTopLeftRadius) >= 4) return best;
       const parent = current.parentElement;
-      if (!parent || parent === root || (!reasonable(parent) && parent.getAttribute('data-display-contents') !== 'true')) break;
+      if (!parent || parent === root || (!modernRail && !reasonable(parent) && parent.getAttribute('data-display-contents') !== 'true')) break;
       if ([...parent.querySelectorAll(WIDGET_CONTENT)].some((content) => !current.contains(content))) break;
       if ([...parent.children].some((sibling) => sibling !== current && (sibling.matches('footer') || hasLabel(sibling, (label) => label === 'Promoted' || label === 'LinkedIn News' || label === 'LinkedIn Puzzle Games' || label === 'Today’s puzzles')))) break;
       current = parent;
@@ -140,9 +151,12 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
     return best;
   }
 
-  function clearExisting() {
+  function clearExisting(modern, cards, settings) {
     document.querySelectorAll('[data-lfr-hidden="news"], [data-lfr-hidden="puzzles"], [data-lfr-hidden="ad"], [data-lfr-hidden="suggested"], [data-lfr-hidden="promoted"], [data-lfr-hidden="promoted-by"]').forEach((card) => {
-      if (!card.closest(ROOT_SELECTOR)) return;
+      const root = card.closest(ROOT_SELECTOR);
+      if (!root || root.matches('aside[aria-label="Aside"]') !== modern) return;
+      const key = cards?.get(card);
+      if (key === card.dataset.lfrHidden && CleanInFeatures.getFilterAction(settings, FILTER_KEYS[key]) !== 'show') return;
       clear(card);
     });
   }
@@ -150,6 +164,7 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
   function applyCard(element, key, settings) {
     const action = CleanInFeatures.getFilterAction(settings, FILTER_KEYS[key]);
     if (action === 'show') return;
+    if (element.dataset.lfrHidden === key && (action === 'hide' ? element.style.display === 'none' : element.style.opacity === '0.4')) return;
     element.dataset.lfrHidden = key;
     style(element, key, action);
   }

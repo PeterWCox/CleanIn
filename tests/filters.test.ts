@@ -354,3 +354,18 @@ it("recalculates sidebar card boundaries when new widgets hydrate", () => {
   expect(element("games").style.display).toBe("none");
   expect(element("footer").style.display).toBe("");
 });
+
+it("finds the modern right rail even before layout measurements are available", () => {
+  vi.mocked(HTMLElement.prototype.getBoundingClientRect).mockImplementation(() => new DOMRect(0, 0, 0, 0));
+  document.body.innerHTML = `<aside aria-label="Aside"><div>
+    <div><div id="news" style="border-radius:8px"><p>LinkedIn News</p><a href="/news/story/story/">News</a></div>
+    <div id="games" style="border-radius:8px"><div id="feedRightNavGamesComponentRef"><p>LinkedIn Puzzle Games</p></div></div></div>
+    <div><div id="ad"><iframe></iframe></div><footer id="footer">About</footer></div>
+  </div></aside>`;
+  const { hideSidebar } = loadFilters();
+  const settings = readSettings({});
+  hideSidebar.apply(settings);
+  hideSidebar.apply(settings);
+  for (const id of ["news", "games", "ad"]) expect(element(id).style.display).toBe("none");
+  expect(element("footer").style.display).toBe("");
+});
