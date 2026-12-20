@@ -2,12 +2,13 @@ import { defineConfig } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 import { resolve } from "node:path";
-import { extensionVersion } from "./extension.config";
+import { extensionName, extensionVersion } from "./extension.config";
 export default defineConfig({
   test: {
     projects: [
       {
         define: {
+          __CLEANIN_NAME__: JSON.stringify(extensionName),
           __CLEANIN_VERSION__: JSON.stringify(extensionVersion),
           __CLEANIN_BETA__: true,
         },
@@ -18,6 +19,9 @@ export default defineConfig({
         },
       },
       {
+        define: {
+          __CLEANIN_NAME__: JSON.stringify(extensionName),
+        },
         plugins: [storybookTest({ configDir: resolve(".storybook") })],
         test: {
           name: "storybook",

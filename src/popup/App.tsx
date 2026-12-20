@@ -34,6 +34,7 @@ import "./popup.css";
 
 declare const __CLEANIN_BETA__: boolean;
 declare const __CLEANIN_VERSION__: string;
+declare const __CLEANIN_NAME__: string;
 const tabs = [
   {
     id: "feed",
@@ -113,8 +114,7 @@ export function App({ store, version, beta, initialTab = "feed" }: AppProps) {
     <ExtensionShell
       className="cleanin-shell"
       branding={{
-        name: "CleanIn",
-        subtitle: "Hide LinkedIn suggested and promoted posts",
+        name: __CLEANIN_NAME__,
         logo: (
           <img
             className="brand-asset"

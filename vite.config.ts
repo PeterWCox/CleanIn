@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import manifest from "./public/manifest.json";
-import { extensionVersion } from "./extension.config";
+import { extensionName, extensionVersion } from "./extension.config";
 
 const production = process.env.CLEANIN_PRODUCTION === "1";
 export default defineConfig({
@@ -41,6 +41,7 @@ export default defineConfig({
   ],
   define: {
     __CLEANIN_BETA__: JSON.stringify(!production),
+    __CLEANIN_NAME__: JSON.stringify(extensionName),
     __CLEANIN_VERSION__: JSON.stringify(extensionVersion),
   },
   build: {

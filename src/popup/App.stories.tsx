@@ -24,6 +24,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Feed: Story = {
   play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByText("CleanIn", { exact: true })).toBeVisible();
+    await expect(canvas.getByText("LinkedIn Promoted/Suggested posts, Ads & Feed Photos + Videos", { exact: true })).toBeVisible();
     const suggested = await canvas.findByRole("combobox", {
       name: "Suggested posts",
     });
