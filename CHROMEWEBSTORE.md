@@ -89,6 +89,8 @@ GitHub Actions: `.github/workflows/build-extension.yml` follows TLDA’s release
 | --- | --- | --- | --- |
 | 2.0.0 | 2026-11-23 | Show/Fade/Hide controls with icons and info tips; media reveal buttons; updated popup; backup and restore; legacy settings support. New-position artwork remains visible. | Submitted for review; automatic publication |
 
+| Next patch | 2026-12-20 | Improved sidebar news, puzzle and ad filtering as cards load, and detection of promoted partnership posts. | Local development |
+
 ## Review notes
 
 CleanIn 2.0.0 was submitted for review on 2026-11-23 with automatic publication after approval, following explicit user authorization. The dashboard confirmed “Your extension was submitted for review”. English LinkedIn UI is required; LinkedIn layout changes can affect detection. The retired new-position preference is accepted only for legacy compatibility and has no filtering effect.

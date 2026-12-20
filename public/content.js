@@ -265,7 +265,7 @@ function attachFeedObserver() {
   if (feedObserver) feedObserver.disconnect();
   observedFeed = feed;
   feedObserver = new MutationObserver(scheduleApply);
-  feedObserver.observe(feed, { childList: true, subtree: true });
+  feedObserver.observe(feed, { childList: true, subtree: true, characterData: true });
 }
 
 function applyStatusMenuPencilIcons() {

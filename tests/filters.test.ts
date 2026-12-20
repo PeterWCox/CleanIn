@@ -166,7 +166,7 @@ it("updates sidebar actions independently even after a widget is hidden", () => 
   expect(element("news").style.display).toBe("");
   expect(element("news").style.opacity).toBe("0.4");
   expect(element("puzzles").style.opacity).toBe("");
-  expect(element("ad").style.visibility).toBe("hidden");
+  expect(element("ad").style.display).toBe("none");
 });
 
 
@@ -306,4 +306,51 @@ it("filters a LinkedIn newsletter cover and summary as one link preview", () => 
     hideFeed.apply(readSettings({ filterActions: { hideLinks: "fade" } }));
     expect(newsletter.hasAttribute("data-cleanin-faded-media")).toBe(true);
   } finally { hideFeed.clearMediaFilters(); }
+});
+
+
+it("recognizes promoted partnership posts without hiding ordinary posts", () => {
+  document.body.innerHTML = `<main data-component-type="LazyColumn">
+    <article id="partnership"><p><span>Promoted • Partnership with <a>Oracle</a></span></p></article>
+    <article id="ordinary"><p>We announced a partnership with Oracle.</p></article>
+  </main>`;
+  const { hideFeed } = loadFilters();
+  hideFeed.apply(readSettings({ hidePromoted: true }));
+  expect(element("partnership").style.display).toBe("none");
+  expect(element("ordinary").style.display).toBe("");
+});
+
+it("filters the current puzzle card and native sidebar ad independently of news and footer", () => {
+  document.body.innerHTML = `<aside aria-label="Aside"><div>
+    <div><section id="news">LinkedIn News <a href="/news/story/story/">News</a></section>
+    <section id="games"><div data-display-contents="true"><div id="feedRightNavGamesComponentRef"><p>LinkedIn Puzzle Games</p><button>Solve Zip</button></div></div></section></div>
+    <section id="ad"><div><p>Promoted</p><button>Follow</button></div></section>
+    <footer id="footer"><a href="/help/linkedin">Help Center</a></footer>
+  </div></aside>`;
+  const { hideSidebar } = loadFilters();
+  hideSidebar.apply(readSettings({ filterActions: { hideLinkedInNews: "show", hidePuzzles: "hide", hideSidebarAds: "hide" } }));
+  expect(element("games").style.display).toBe("none");
+  expect(element("ad").style.display).toBe("none");
+  expect(element("news").style.display).toBe("");
+  expect(element("footer").style.display).toBe("");
+  hideSidebar.apply(readSettings({ filterActions: { hideLinkedInNews: "hide", hidePuzzles: "show", hideSidebarAds: "show" } }));
+  expect(element("news").style.display).toBe("none");
+  expect(element("games").style.display).toBe("");
+  expect(element("ad").style.display).toBe("");
+});
+
+
+it("recalculates sidebar card boundaries when new widgets hydrate", () => {
+  document.body.innerHTML = `<aside aria-label="Aside"><div id="rail">
+    <div id="news" style="border-radius:8px"><p>LinkedIn News</p><a href="/news/story/story/">News</a></div>
+  </div></aside>`;
+  const { hideSidebar } = loadFilters();
+  hideSidebar.apply(readSettings({}));
+  expect(element("news").style.display).toBe("none");
+  expect(element("rail").style.display).toBe("");
+  element("rail").insertAdjacentHTML("beforeend", `<div id="games" style="border-radius:8px"><div data-display-contents="true"><div id="feedRightNavGamesComponentRef"><p>LinkedIn Puzzle Games</p></div></div></div><footer id="footer">About</footer>`);
+  hideSidebar.apply(readSettings({ filterActions: { hideLinkedInNews: "show", hidePuzzles: "hide" } }));
+  expect(element("news").style.display).toBe("");
+  expect(element("games").style.display).toBe("none");
+  expect(element("footer").style.display).toBe("");
 });

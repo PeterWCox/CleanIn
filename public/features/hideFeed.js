@@ -309,7 +309,7 @@ globalThis.CleanInFeatures.hideFeed = globalThis.CleanInFeatures.hideFeed || (()
   function getFilterKey(post) {
     if (hasLabel(post, (label) => label === 'Suggested')) return 'suggested';
     if (hasLabel(post, (label) => label.startsWith('Promoted by'))) return 'promoted-by';
-    if (hasLabel(post, (label) => label === 'Promoted')) return 'promoted';
+    if (hasLabel(post, (label) => label === 'Promoted' || /^Promoted\s*[•·]\s*Partnership with\b/.test(label))) return 'promoted';
     return null;
   }
 

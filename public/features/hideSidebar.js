@@ -2,78 +2,77 @@ globalThis.CleanInFeatures = globalThis.CleanInFeatures || {};
 
 globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar || (() => {
   const ROOT_SELECTOR = 'aside, [role="complementary"], .scaffold-layout__aside';
-  const WIDGET_CONTENT = 'iframe, a[href*="/news/story/"], a[href*="/games/"]';
+  const NEWS_CONTENT = 'a[href*="/news/story/"]';
+  const PUZZLE_CONTENT = '#feedRightNavGamesComponentRef, a[href*="/games/"]';
+  const WIDGET_CONTENT = `iframe, ${NEWS_CONTENT}, ${PUZZLE_CONTENT}, footer, a[href*="/help/linkedin"]`;
   const MAX_WIDTH = 420;
   const MAX_HEIGHT = 900;
   const FILTER_KEYS = {
     suggested: 'hideSuggested',
-    promoted: 'hidePromoted',
     'promoted-by': 'hidePromotedBy',
     news: 'hideLinkedInNews',
     puzzles: 'hidePuzzles',
     ad: 'hideSidebarAds',
   };
-  const CARD_KEYS = new Set(['suggested', 'promoted', 'promoted-by']);
-  const pollTimers = new Set();
+  let observer;
+  let frame;
   let currentSettings;
 
   function start(settings) {
     stop();
     apply(settings);
-    waitForWidget('LinkedIn News', 'a[href*="/news/story/"]', 'news');
-    waitForWidget("Today\u2019s puzzles", 'a[href*="/games/"]', 'puzzles');
+    observer = new MutationObserver((mutations) => {
+      if (!mutations.some(({ target, addedNodes }) =>
+        (target.nodeType === 1 ? target : target.parentElement)?.closest(ROOT_SELECTOR) ||
+        [...addedNodes].some((node) => node.nodeType === 1 &&
+          (node.matches(ROOT_SELECTOR) || node.querySelector(ROOT_SELECTOR))))) return;
+      if (frame !== undefined) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        if (isFeedPage()) apply(currentSettings);
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href', 'src'] });
   }
 
   function stop() {
-    pollTimers.forEach(clearInterval);
-    pollTimers.clear();
+    observer?.disconnect();
+    observer = undefined;
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frame = undefined;
   }
 
   function apply(settings) {
     currentSettings = settings;
-    syncExisting(settings);
-    const news = findWidget('LinkedIn News', 'a[href*="/news/story/"]');
-    const puzzles = findWidget("Today\u2019s puzzles", 'a[href*="/games/"]');
-    if (news) applyWidget(news, 'news', settings);
-    if (puzzles) applyWidget(puzzles, 'puzzles', settings);
-    applyAds(settings);
-    applyCards(settings);
+    // Widgets may be moved or replaced as the sidebar hydrates. Recalculate their
+    // boundaries with the original layout visible before applying the new filters.
+    clearExisting();
+    const cards = new Map();
+    findWidgets(['LinkedIn News'], NEWS_CONTENT, 'news', cards);
+    findWidgets(['Today’s puzzles', "Today's puzzles", 'LinkedIn Puzzle Games'], PUZZLE_CONTENT, 'puzzles', cards);
+    findAds(cards);
+    cards.forEach((key, card) => applyCard(card, key, settings));
   }
 
-  function waitForWidget(label, selector, key) {
-    const timer = setInterval(() => {
-      if (!isFeedPage()) {
-        clearInterval(timer);
-        pollTimers.delete(timer);
-        return;
-      }
-      const widget = findWidget(label, selector);
-      if (!widget) return;
-      clearInterval(timer);
-      pollTimers.delete(timer);
-      applyWidget(widget, key, currentSettings);
-    }, 500);
-    pollTimers.add(timer);
-  }
-
-  function findWidget(label, selector) {
+  function findWidgets(labels, selector, key, cards) {
     for (const root of roots()) {
       for (const content of root.querySelectorAll(selector)) {
         let current = content;
-        while (current && current !== root && current !== document.body) {
-          if (reasonable(current) && text(current).includes(label)) return current;
+        while (current && current !== root) {
+          if (labels.some((label) => text(current).includes(label))) {
+            cards.set(cardContainer(current), key);
+            break;
+          }
           current = current.parentElement;
         }
-        if (reasonable(root) && text(root).includes(label)) return root;
       }
     }
-    return null;
   }
 
   function roots() {
     return [...document.querySelectorAll(ROOT_SELECTOR)].filter((root) => {
       const rect = root.getBoundingClientRect();
-      return rect.width > 0 && rect.width <= MAX_WIDTH && !isFeedRoot(root);
+      return root.getAttribute('aria-label') !== 'Sidebar' && rect.width > 0 && rect.width <= MAX_WIDTH && !isFeedRoot(root);
     });
   }
 
@@ -92,61 +91,29 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
     return rect.width > 0 && rect.height > 0;
   }
 
-  function applyWidget(widget, key, settings) {
-    applyCard(cardContainer(widget, true), key, settings);
-  }
-
-  function applyAds(settings) {
-    const active = new Set();
-    roots().flatMap((root) => [...root.querySelectorAll('iframe')].filter(isVisibleElement)).forEach((frame) => {
-      const card = cardContainer(frame, true);
-      if (!card || !reasonable(card)) return;
-      active.add(card);
-      applyCard(card, 'ad', settings);
-    });
-    document.querySelectorAll('[data-lfr-hidden="ad"]').forEach((card) => {
-      if (!card.closest(ROOT_SELECTOR) || active.has(card)) return;
-      if (card.querySelector('iframe')) applyCard(card, 'ad', settings);
-      else clear(card);
-    });
-  }
-
-  function applyCards(settings) {
-    const active = new Set();
-    cards().forEach((card) => {
-      const key = filterKey(card);
-      if (!key) {
-        if (CARD_KEYS.has(card.dataset.lfrHidden)) clear(card);
-        return;
+  function findAds(cards) {
+    for (const root of roots()) {
+      for (const frame of root.querySelectorAll('iframe')) {
+        if (isVisibleElement(frame)) cards.set(cardContainer(frame), 'ad');
       }
-      active.add(card);
-      applyCard(card, key, settings);
-    });
-    document.querySelectorAll('[data-lfr-hidden="suggested"], [data-lfr-hidden="promoted"], [data-lfr-hidden="promoted-by"]').forEach((card) => {
-      if (!card.closest(ROOT_SELECTOR) || active.has(card)) return;
-      const key = filterKey(card);
-      if (key) applyCard(card, key, settings);
-      else clear(card);
-    });
-  }
-
-  function cards() {
-    const sidebarRoots = roots();
-    const links = [...document.querySelectorAll(`${ROOT_SELECTOR} a[href]`)].filter((link) => {
-      const root = link.closest(ROOT_SELECTOR);
-      return root && sidebarRoots.includes(root);
-    });
-    return [...new Set(links.map(cardContainer).filter(Boolean))];
+      for (const label of root.querySelectorAll('p, span, div')) {
+        const key = filterKey(text(label));
+        if (!key || [...label.children].some((child) => filterKey(text(child)) === key)) continue;
+        const card = cardContainer(label);
+        if (reasonable(card) && !cards.has(card)) cards.set(card, key);
+      }
+    }
   }
 
   function isFeedPage() {
     return location.hostname === 'www.linkedin.com' && (location.pathname === '/' || /^\/feed(?:\/|$)/.test(location.pathname));
   }
 
-  function filterKey(card) {
-    if (hasLabel(card, (label) => label.startsWith('Promoted by'))) return 'promoted-by';
-    if (hasLabel(card, (label) => label === 'Promoted')) return 'promoted';
-    if (hasLabel(card, (label) => label === 'Suggested' || label.startsWith('Suggested for'))) return 'suggested';
+  function filterKey(label) {
+    if (label.length > 80) return null;
+    if (label.startsWith('Promoted by')) return 'promoted-by';
+    if (label === 'Promoted') return 'ad';
+    if (label === 'Suggested' || label.startsWith('Suggested for')) return 'suggested';
     return null;
   }
 
@@ -157,52 +124,44 @@ globalThis.CleanInFeatures.hideSidebar = globalThis.CleanInFeatures.hideSidebar 
     });
   }
 
-  function cardContainer(element, widget = false) {
+  function cardContainer(element) {
     const root = element.closest(ROOT_SELECTOR);
     let current = element;
     let best = element;
     while (current && current !== root && current !== document.body) {
       if (reasonable(current)) best = current;
+      if (current.matches('section, article') || parseFloat(getComputedStyle(current).borderTopLeftRadius) >= 4) return best;
       const parent = current.parentElement;
-      if (!parent || parent === root || !reasonable(parent)) break;
-      if (widget && [...parent.querySelectorAll(WIDGET_CONTENT)].some((content) => !current.contains(content))) break;
+      if (!parent || parent === root || (!reasonable(parent) && parent.getAttribute('data-display-contents') !== 'true')) break;
+      if ([...parent.querySelectorAll(WIDGET_CONTENT)].some((content) => !current.contains(content))) break;
+      if ([...parent.children].some((sibling) => sibling !== current && (sibling.matches('footer') || hasLabel(sibling, (label) => label === 'Promoted' || label === 'LinkedIn News' || label === 'LinkedIn Puzzle Games' || label === 'Today’s puzzles')))) break;
       current = parent;
     }
     return best;
   }
 
-  function syncExisting(settings) {
+  function clearExisting() {
     document.querySelectorAll('[data-lfr-hidden="news"], [data-lfr-hidden="puzzles"], [data-lfr-hidden="ad"], [data-lfr-hidden="suggested"], [data-lfr-hidden="promoted"], [data-lfr-hidden="promoted-by"]').forEach((card) => {
       if (!card.closest(ROOT_SELECTOR)) return;
-      applyCard(card, card.dataset.lfrHidden, settings);
+      clear(card);
     });
   }
 
   function applyCard(element, key, settings) {
     const action = CleanInFeatures.getFilterAction(settings, FILTER_KEYS[key]);
-    if (action === 'show') {
-      if (element.dataset.lfrHidden === key || CARD_KEYS.has(element.dataset.lfrHidden) && CARD_KEYS.has(key)) clear(element);
-      return;
-    }
+    if (action === 'show') return;
     element.dataset.lfrHidden = key;
     style(element, key, action);
   }
 
   function style(element, key, action) {
     clearFilteredElementStyle(element);
-    if (key === 'ad' && action === 'hide') {
-      element.style.opacity = '0';
-      element.style.visibility = 'hidden';
-      element.style.pointerEvents = 'none';
-      return;
-    }
     if (action === 'hide') {
       element.style.display = 'none';
       return;
     }
     const colors = {
       suggested: ['2px solid rgba(0, 100, 255, 0.4)', 'rgba(0, 100, 255, 0.06)'],
-      promoted: ['2px solid rgba(220, 0, 0, 0.4)', 'rgba(220, 0, 0, 0.06)'],
       'promoted-by': ['2px solid rgba(128, 0, 255, 0.4)', 'rgba(128, 0, 255, 0.06)'],
       news: ['2px solid rgba(0, 153, 102, 0.4)', 'rgba(0, 153, 102, 0.06)'],
       puzzles: ['2px solid rgba(204, 122, 0, 0.4)', 'rgba(204, 122, 0, 0.06)'],
