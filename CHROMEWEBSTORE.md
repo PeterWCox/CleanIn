@@ -150,3 +150,7 @@ Renamed the extension to CleanLinkedIn in the manifest, popup and listing. The s
 ## Version 2.0.26 submitted — 20 December 2026
 
 The production brush icon and renamed listing description were saved in the publisher dashboard. Release run https://github.com/PeterWCox/CleanIn/actions/runs/50655822666 submitted source `302df0e` for review with automatic publication. The dashboard confirmed CleanLinkedIn version 2.0.26 Pending review on the existing item ID.
+
+## Version 2.0.27 submitted — 20 December 2026
+
+Updated the package title and generated listing description. Release run https://github.com/PeterWCox/CleanIn/actions/runs/50657812616 submitted source `64e3a6a` with automatic publication. Verified Pending review and exact equality with the generated description.
