@@ -163,7 +163,7 @@ export function App({ store, version, beta, initialTab = "feed" }: AppProps) {
             <BackupSection
               confirmRestore
               extensionId="cleanin"
-              extensionName="CleanIn"
+              extensionName="CleanLinkedIn"
               extensionVersion={extensionVersion}
               exportData={controller.exportData}
               importData={controller.importData}

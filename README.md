@@ -1,6 +1,6 @@
-<h2><img src="./public/icons/icon48.png" alt="CleanIn" width="40" height="40" style="vertical-align: middle; margin-right: 10px;" /> CleanIn</h2>
+<h2><img src="./public/icons/icon48.png" alt="CleanLinkedIn" width="40" height="40" style="vertical-align: middle; margin-right: 10px;" /> CleanLinkedIn</h2>
 
-CleanIn is a simple Chrome extension that hides unwanted feed content masquerading as real content, such as:
+CleanLinkedIn is a simple Chrome extension that hides unwanted feed content masquerading as real content, such as:
 
 1. Suggested posts
 2. Promoted and Promoted by posts
@@ -25,9 +25,9 @@ The source code is available if you'd prefer to build it yourself: [https://gith
 4. Open `chrome://extensions` in Chrome.
 5. Toggle Developer mode on (top right).
 6. Click Load unpacked and select `/Users/petercox/Downloads/extensions/cleanin-dev` (the default local build output).
-7. Visit [linkedin.com](https://www.linkedin.com/) or [linkedin.com/feed](https://www.linkedin.com/feed/) and click the CleanIn toolbar icon to adjust filters in the settings popup.
+7. Visit [linkedin.com](https://www.linkedin.com/) or [linkedin.com/feed](https://www.linkedin.com/feed/) and click the CleanLinkedIn toolbar icon to adjust filters in the settings popup.
 
-`public/` contains the static extension files, assets, and manifest. The React popup lives in `src/popup/` and is bundled into the build output. `pnpm run dev` serves a preview at [http://127.0.0.1:11016/popup/popup.html](http://127.0.0.1:11016/popup/popup.html); `pnpm run storybook` starts Storybook at [http://localhost:16016](http://localhost:16016). The `tmux-dev.sh` script manages the `cleanin-dev` tmux session. Local builds display a Beta badge and use the version from `public/manifest.json`. Run `pnpm run dev:extension` to watch the popup, manifest, and content scripts. After the first build, load or reload the unpacked CleanIn entry once in `chrome://extensions`. Subsequent successful builds reload the extension and refresh open LinkedIn feed tabs automatically while the watcher is running.
+`public/` contains the static extension files, assets, and manifest. The React popup lives in `src/popup/` and is bundled into the build output. `pnpm run dev` serves a preview at [http://127.0.0.1:11016/popup/popup.html](http://127.0.0.1:11016/popup/popup.html); `pnpm run storybook` starts Storybook at [http://localhost:16016](http://localhost:16016). The `tmux-dev.sh` script manages the `cleanin-dev` tmux session. Local builds display a Beta badge and use the version from `public/manifest.json`. Run `pnpm run dev:extension` to watch the popup, manifest, and content scripts. After the first build, load or reload the unpacked CleanLinkedIn entry once in `chrome://extensions`. Subsequent successful builds reload the extension and refresh open LinkedIn feed tabs automatically while the watcher is running.
 
 ## Regression checks
 
@@ -47,4 +47,4 @@ in `/Users/petercox/Downloads/extensions/cleanin-dev` by default.
 
 Settings includes shared **Backup and restore** controls for saved preferences, including per-filter Show/Fade/Hide choices and legacy promoted flags and transparent mode. Import requires confirmation and preserves preferences omitted by a partial backup. Failed restores can be retried.
 
-CleanIn uses the vendored `@petercoxhatesbridges/extension-ui@0.2.16` package and pnpm 12.15.0. The versioned backup format rejects files belonging to another extension. Development and store builds of the same extension can exchange backups.
+CleanLinkedIn uses the vendored `@petercoxhatesbridges/extension-ui@0.2.16` package and pnpm 12.15.0. The versioned backup format rejects files belonging to another extension. Development and store builds of the same extension can exchange backups.

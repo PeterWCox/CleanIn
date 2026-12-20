@@ -1,10 +1,10 @@
-# Chrome Web Store Listing — CleanIn
+# Chrome Web Store Listing — CleanLinkedIn
 
 Last updated: 2026-12-20
 
 ## Store listing
 
-- Name: CleanIn - LinkedIn Promoted/Suggested posts, Ads & Feed Photos + Videos
+- Name: CleanLinkedIn - Promoted/Suggested posts, Ads & Feed Photos + Videos
 - Short description: Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.
 - Version: 2.0.0 (Manifest V3)
 - Item ID: `nhnfpheccmajiphgfdehelakpblamgjp`
@@ -13,7 +13,7 @@ Last updated: 2026-12-20
 
 ### Detailed description
 
-CleanIn lets you hide or fade suggested and promoted posts on LinkedIn, control photos and videos, and clear distracting sidebar content.
+CleanLinkedIn lets you hide or fade suggested and promoted posts on LinkedIn, control photos and videos, and clear distracting sidebar content.
 
 Choose what stays in view
 • Suggested posts
@@ -27,12 +27,12 @@ Choose what stays in view
 Set each filter to Show, Fade or Hide. Keep content as it is, dim it so it draws less attention, or remove it from view. Hidden photos and videos have a reveal button so you can open them when you choose.
 
 Easy to adjust
-Open CleanIn from the Chrome toolbar and choose your preferences in the Feed and Sidebar tabs. Your settings are saved and sync through Chrome. You can also export a settings backup and restore it later.
+Open CleanLinkedIn from the Chrome toolbar and choose your preferences in the Feed and Sidebar tabs. Your settings are saved and sync through Chrome. You can also export a settings backup and restore it later.
 
 Privacy
-CleanIn does not collect browsing data or send LinkedIn page content to a server. It only requests site access for the LinkedIn homepage and feed, where it applies your chosen filters.
+CleanLinkedIn does not collect browsing data or send LinkedIn page content to a server. It only requests site access for the LinkedIn homepage and feed, where it applies your chosen filters.
 
-CleanIn works with the English LinkedIn interface.
+CleanLinkedIn works with the English LinkedIn interface.
 
 ## Single purpose
 
@@ -42,7 +42,7 @@ Make the LinkedIn feed easier to read by letting users show, dim or hide unwante
 
 | Permission | Purpose |
 | --- | --- |
-| `scripting` | Load the feed filtering script on eligible LinkedIn tabs, including tabs already open when CleanIn starts. |
+| `scripting` | Load the feed filtering script on eligible LinkedIn tabs, including tabs already open when CleanLinkedIn starts. |
 | `storage` | Save display preferences and sync them through Chrome; export and restore settings backups. No LinkedIn credentials or profile data are stored. |
 | LinkedIn host permissions | Apply filters on the LinkedIn homepage and `/feed` paths. No other website access is requested. |
 
@@ -134,3 +134,7 @@ Release run: https://github.com/PeterWCox/CleanIn/actions/runs/49004767838
 ## Brush icon refresh — 20 December 2026
 
 The production icon now combines the LinkedIn mark with a navy-handled, orange-bristled brush matching CleanYoutube. The purple development variant uses the same composition. The five manifest icon sizes and `logo.png` use the new artwork. Refresh the store icon, promo tiles and screenshots before the next release.
+
+## Rename — 20 December 2026
+
+Renamed the extension to CleanLinkedIn in the manifest, popup and listing. The same Chrome Web Store item and backup identity are retained.
