@@ -33,10 +33,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
         sendResponse({ ok: false, error: error.message || "Could not save preferences" });
         return;
       }
-      chrome.storage.sync.get(defaultSettings, (saved) => {
-        if (!chrome.runtime.lastError) notifyLinkedInTabs(saved);
-        sendResponse({ ok: true });
-      });
+      sendResponse({ ok: true });
     });
     return true;
   }
@@ -131,6 +128,14 @@ const defaultSettings = {
   transparentMode: false,
   filterActions: {},
 };
+
+// Changes can come from the popup, Chrome Sync, or ProjectPete.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "sync" || !Object.keys(changes).some((key) => Object.hasOwn(defaultSettings, key))) return;
+  chrome.storage.sync.get(defaultSettings, (settings) => {
+    if (!chrome.runtime.lastError) notifyLinkedInTabs(settings);
+  });
+});
 
 function validSettingsPatch(settings) {
   if (!settings || typeof settings !== 'object' || Array.isArray(settings)) return false;

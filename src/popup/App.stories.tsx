@@ -59,6 +59,9 @@ export const Sidebar: Story = { args: { initialTab: "sidebar" } };
 export const Settings: Story = {
   args: { initialTab: "settings" },
   play: async ({ canvas }) => {
+    const sync = await canvas.findByRole("link", { name: "Manage settings sync" });
+    await expect(sync).toHaveAttribute("href", "?settings-sync");
+    await expect(sync).toHaveAttribute("target", "_blank");
     await expect(
       await canvas.findByRole("button", { name: "Export backup" }),
     ).toBeVisible();

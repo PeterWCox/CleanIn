@@ -39,6 +39,15 @@ function isActionMap(value: unknown): value is Record<string, unknown> {
 
 const filterKeys = Object.keys(filterDefaults) as FilterKey[];
 
+export function validSetting(key: string, value: unknown): boolean {
+  if (key === "filterActions") {
+    return isActionMap(value) && Object.entries(value).every(
+      ([filter, action]) => Object.hasOwn(filterDefaults, filter) && isFilterAction(action),
+    );
+  }
+  return Object.hasOwn(defaultSettings, key) && typeof value === "boolean";
+}
+
 export function readSettings(raw: Record<string, unknown>): Settings {
   const settings: Settings = { ...defaultSettings, filterActions: {} };
   const actions = isActionMap(raw.filterActions) ? raw.filterActions : {};
@@ -158,21 +167,7 @@ export class SettingsController extends SharedSettingsController<Settings> {
     const entries = Object.entries(data);
     if (
       !entries.length ||
-      entries.some(([key, value]) => {
-        if (key === "filterActions") {
-          return (
-            !isActionMap(value) ||
-            Object.entries(value).some(
-              ([filter, action]) =>
-                !Object.hasOwn(filterDefaults, filter) ||
-                !isFilterAction(action),
-            )
-          );
-        }
-        return (
-          !Object.hasOwn(defaultSettings, key) || typeof value !== "boolean"
-        );
-      })
+      entries.some(([key, value]) => !validSetting(key, value))
     )
       throw new Error("Backup contains invalid or unsupported settings.");
     await this.flush(true);

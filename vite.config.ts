@@ -50,8 +50,14 @@ export default defineConfig({
       : developmentOutputDirectory("CleanIn"),
     emptyOutDir: true,
     rollupOptions: {
-      input: resolve("src/popup/popup.html"),
-      output: { entryFileNames: "popup/popup.js" },
+      input: {
+        popup: resolve("src/popup/popup.html"),
+        background: resolve("src/service-worker.ts"),
+      },
+      output: {
+        entryFileNames: (chunk) =>
+          chunk.name === "background" ? "background.js" : "popup/popup.js",
+      },
     },
   },
 });

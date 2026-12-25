@@ -4,7 +4,7 @@ const { test } = require("node:test");
 const vm = require("node:vm");
 
 const source = readFileSync(
-  new URL("../public/background.js", `file://${__filename}`),
+  new URL("../src/background.js", `file://${__filename}`),
   "utf8",
 );
 
@@ -31,6 +31,7 @@ function loadWorker({
       lastError: undefined,
     },
     storage: {
+      onChanged: event("storageChanged"),
       sync: {
         remove() {},
         get(defaults, callback) {
@@ -38,12 +39,19 @@ function loadWorker({
         },
         set(settings, callback) {
           calls.settings.push(settings);
+          const previous = stored;
           if (!storageError) stored = { ...stored, ...settings };
           chrome.runtime.lastError = storageError
             ? { message: "Quota exceeded" }
             : undefined;
           callback();
           chrome.runtime.lastError = undefined;
+          if (!storageError) {
+            const changes = Object.fromEntries(Object.entries(settings).map(
+              ([key, newValue]) => [key, { oldValue: previous[key], newValue }],
+            ));
+            listeners.storageChanged(changes, "sync");
+          }
         },
       },
     },
@@ -181,6 +189,20 @@ test("settings saves acknowledge success and notify content scripts", () => {
   assert.equal(calls.settings[0].hideSuggested, false);
   assert.equal(calls.ping[0].message.type, "SETTINGS_UPDATED");
 });
+test("account sync storage changes refresh existing content scripts", () => {
+  const { listeners, calls } = loadWorker({
+    existingSettings: { hideSuggested: false },
+  });
+  listeners.storageChanged({ hideSuggested: { newValue: false } }, "local");
+  listeners.storageChanged({ unrelated: { newValue: true } }, "sync");
+  assert.equal(calls.ping.length, 0);
+
+  listeners.storageChanged({ hideSuggested: { newValue: false } }, "sync");
+  assert.equal(calls.ping.length, 1);
+  assert.equal(calls.ping[0].message.type, "SETTINGS_UPDATED");
+  assert.equal(calls.ping[0].message.settings.hideSuggested, false);
+});
+
 test("failed settings saves report errors without notifying content scripts", () => {
   const { listeners, calls } = loadWorker({ storageError: true });
   let response;

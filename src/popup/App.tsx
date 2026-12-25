@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
+  AccountSettingsLink,
   BackupSection,
   Button,
   ExtensionShell,
@@ -52,7 +53,7 @@ const tabs = [
     id: "settings",
     label: "Settings",
     icon: <SettingsIcon aria-hidden="true" />,
-    description: "Back up and restore your preferences.",
+    description: "Sync or back up your preferences.",
     secondary: true,
   },
 ] as const;
@@ -160,6 +161,7 @@ export function App({ store, version, beta, initialTab = "feed" }: AppProps) {
             {row("Sidebar ads", "hideSidebarAds", <PanelRight />)}
           </TabsContent>
           <TabsContent value="settings">
+            <AccountSettingsLink />
             <BackupSection
               confirmRestore
               extensionId="cleanin"

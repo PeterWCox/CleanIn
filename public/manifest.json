@@ -6,7 +6,11 @@
   "description": "Hide or fade suggested and promoted LinkedIn posts, photos, videos and link previews. Clear sidebar news, puzzles and ads.",
   "permissions": [
     "scripting",
-    "storage"
+    "storage",
+    "identity"
+  ],
+  "optional_host_permissions": [
+    "https://projectpete.me/*"
   ],
   "host_permissions": [
     "https://www.linkedin.com/",
@@ -15,7 +19,8 @@
     "https://www.linkedin.com/feed/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "content_scripts": [
     {

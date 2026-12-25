@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       '@petercoxhatesbridges/extension-ui':
-        specifier: file:vendor/petercoxhatesbridges-extension-ui-0.2.22.tgz
-        version: file:vendor/petercoxhatesbridges-extension-ui-0.2.22.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: file:vendor/petercoxhatesbridges-extension-ui-0.2.23.tgz
+        version: file:vendor/petercoxhatesbridges-extension-ui-0.2.23.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.31.0
         version: 1.62.0(@types/react@19.3.0)(react@19.3.1)
@@ -778,9 +778,9 @@ packages:
     version: 0.1.2
     hasBin: true
 
-  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.22.tgz':
-    resolution: {integrity: sha512-ZMCDs4b5aSaOpH0aEodki4PCDlzj5/mkklKYxfJNo3pdX6Tl3xQ7E6x2nwEvM5WXxmflosMLfYCrTyAbO+Ge/g==, tarball: file:vendor/petercoxhatesbridges-extension-ui-0.2.22.tgz}
-    version: 0.2.22
+  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.23.tgz':
+    resolution: {integrity: sha512-ibjhtqSAVK5mcMnXKV872nQPHy345zkR0rMJI14a5l+JktHxR+bsnR+OYTZIUk2R5gie7qU5je5EpzviDh3PZA==, tarball: file:vendor/petercoxhatesbridges-extension-ui-0.2.23.tgz}
+    version: 0.2.23
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -2258,7 +2258,7 @@ snapshots:
     dependencies:
       handlebars: 4.7.10
 
-  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.22.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@petercoxhatesbridges/extension-ui@file:vendor/petercoxhatesbridges-extension-ui-0.2.23.tgz(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@fontsource-variable/space-grotesk': 5.3.0
       '@radix-ui/react-tabs': 1.2.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
